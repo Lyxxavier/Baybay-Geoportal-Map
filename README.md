@@ -24,10 +24,10 @@ Baybay-Geoportal-Map/
 ├── index.html          Page layout and tab content
 ├── style.css           Site styling and responsive layouts
 ├── map.js              Map, filters, project list, statistics and tab switching
-├── images_pangisda/    Advocacy photographs
+├── images/
+│   └── advocacy/       Advocacy photographs
 ├── data/
-│   ├── Official-GeoPortal.geojson  Official source data
-│   └── converted.json  Converted source copy
+│   └── Official-GeoPortal.geojson  Official source data
 └── README.md           This file
 ```
 
@@ -59,7 +59,7 @@ Every later push to the main branch redeploys automatically. GitHub Pages or any
 
 ## Updating the data
 
-The map reads `data/Official-GeoPortal.geojson`. `data/converted.json` is an additional converted copy of the source; keep the runtime copy aligned with source updates.
+The map reads `data/Official-GeoPortal.geojson`. Replace this file when the official source is updated.
 
 A single GeoJSON file is sufficient for dozens of read-only projects; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
 
@@ -122,14 +122,14 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 ## Data source and licensing
 
-The map uses two built-in, source-attributed PRA project summaries and three illustrative placeholders; these are not an official dataset or geometry. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for the status of the official dataset, acquisition date, and dataset terms. Record the exact dataset name, retrieval date, and license or permission terms there before adding official data to a public deployment. Do not present the official dataset as MIT-licensed unless its own terms explicitly allow that.
+The Projects view loads supplied GeoJSON records from `data/Official-GeoPortal.geojson`. It does not add sample projects or inferred boundaries. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for source and geometry status.
 
 | Item                         | Details                         |
 |------------------------------|---------------------------------|
 | Data notice                  | [`DATA_NOTICE.md`](./DATA_NOTICE.md) |
 | Intended agency / provider   | Philippine Reclamation Authority (intended source; not verified) |
-| Dataset name and version     | No official dataset obtained or loaded |
-| Date obtained / last update  | Not obtained |
+| Dataset name and version | `TestingGeoPortal` / supplied GeoJSON |
+| Date obtained / last update | Not supplied in the repository |
 | Data licence / terms of use  | Not supplied or verified; no reuse permission asserted |
 | Official pages referenced   | PRA project pages for the 360-ha Pasay project and 265-ha Pasay Harbor City project |
 | Contact for corrections      | _to be added_                   |
@@ -139,8 +139,8 @@ The website's original source code is licensed under the [MIT License](./LICENSE
 
 ## Limitations
 
-- Boundaries are indicative and may not match surveyed or legally approved limits.
-- The map reflects the data as of the last update date above, not live conditions.
+- The source file has no verified geometry and the map does not draw boundaries.
+- The map reflects the supplied data, not live conditions.
 - Status values are simplified to three categories.
 
 ## Contact

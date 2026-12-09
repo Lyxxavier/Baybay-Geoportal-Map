@@ -1,22 +1,21 @@
 # Project Data Notice
 
-## Current data in this repository
+## Current data
 
-The Projects list currently uses two built-in, source-attributed project summaries from `map.js`, based on PRA webpages, alongside three illustrative placeholder examples. Placeholders are explicitly identified in the list and shown as dashed sample shapes solely to demonstrate the interface; their names, stages, and locations are not real project information. The two Pasay records are examples, not a complete inventory of Manila Bay reclamation projects. The placeholders are not a PRA dataset, and no verified boundaries for the PRA projects are included or loaded.
+The Projects view loads `data/Official-GeoPortal.geojson`. The file contains supplied project records, but its features have `geometry: null`, so the portal does not draw project boundaries.
 
-The Assessments & Findings tab includes a short comparison of two PRA project webpages: the [360-Hectare Pasay Reclamation and Development Project](https://www.pea.gov.ph/360-hectare-pasay-reclamation-and-development-project/) and the [265-Hectare Pasay Harbor City Reclamation Project](https://www.pea.gov.ph/265-hectare-pasay-harbor-city-reclamation-project/). This is a cited summary of information reported by PRA, not a downloaded dataset, independently verified assessment, or source of project boundaries. The pages report the progress figures in the comparison as of 31 December 2025.
+The repository does not contain a verified official PRA boundary layer or a complete inventoried project geometry dataset. Project areas are reported values from the source records and must not be presented as surveyed or reclaimed boundaries.
 
 | Item | Current information |
 |---|---|
-| Intended agency / provider | Philippine Reclamation Authority (PRA); intended source only, not verified as the provider of any dataset in this repository |
-| Dataset name and version | No official dataset obtained or loaded |
-| Date obtained | Not obtained |
-| Exact dataset licence / terms | Not supplied or verified; no permission to reuse official data is asserted |
+| Data file | `data/Official-GeoPortal.geojson` |
+| Feature count | 26 source records |
+| Geometry | No polygons or map coordinates |
+| Agency / provider | To be verified and documented before public reuse |
+| Dataset licence / terms | Not supplied or verified |
 
-Treat the project summaries and figures as PRA-reported information, not independent verification. Do not publish or load real PRA data in a public deployment until the dataset source and its exact licence or written permission have been confirmed. If permission or terms are unavailable, keep the real GeoJSON private.
+Do not present this data as independently verified PRA information until the agency source, retrieval date, coverage, and reuse terms are confirmed.
 
-Keep any agency emails or written permissions in appropriate private records. Do not commit confidential correspondence or personal information to this repository.
+## Software licence
 
-## Software licence is separate
-
-The website's original source code is licensed under the MIT License in [`LICENSE`](./LICENSE). This software licence does not grant a licence to any third-party dataset, photographs, map tiles, or other materials included or linked by the site. Review and document their separate terms before reuse or publication.
+The website source code is licensed under the MIT License in [`LICENSE`](./LICENSE). That licence does not cover the dataset, photographs, map tiles, or other third-party materials.
