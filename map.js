@@ -1,83 +1,9 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "data/Official-GeoPortal.geojson";
   var MAX_VISIBLE_PROJECTS = 6;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
-
-  // Source-based project records used if the optional GeoJSON file cannot be loaded.
-  var FALLBACK = {
-    type: "FeatureCollection",
-    features: [
-      {
-        type: "Feature",
-        properties: {
-          name: "Pasay Reclamation and Development Project",
-          status: "Ongoing",
-          area_ha: 360,
-          agency: "Pasay City Government and SM Prime Holdings Inc.",
-          milestone: "Reclamation milestone: as of 31 December 2025, PRA reported 360 ha reclaimed above 1.5 m MLLW and ready for horizontal construction such as roads and bridges. PRA also reported requesting Survey Authority for Phase 5 (71.43 ha) on 18 December 2025.",
-          source_url: "https://www.pea.gov.ph/360-hectare-pasay-reclamation-and-development-project/"
-        },
-        geometry: null
-      },
-      {
-        type: "Feature",
-        properties: {
-          name: "Pasay Harbor City Reclamation Project",
-          status: "Ongoing",
-          area_ha: 265,
-          agency: "Pasay City Government and Pasay Harbor City Corporation",
-          milestone: "As of 31 December 2025, PRA reported 129.23 ha of Island A remained below water. Reclamation resumed after suspension was lifted in November 2025; work was expected to continue through 2026, with total completion expected by August 2028.",
-          source_url: "https://www.pea.gov.ph/265-hectare-pasay-harbor-city-reclamation-project/"
-        },
-        geometry: null
-      },
-      {
-        type: "Feature",
-        properties: {
-          name: "Illustrative placeholder — Planned example",
-          status: "Planned",
-          agency: "Illustrative placeholder; not an actual project",
-          is_placeholder: true,
-          milestone: "Sample feature and shape for demonstrating the portal only. This is not a real project or verified location."
-        },
-        geometry: {
-          type: "Polygon",
-          coordinates: [[[120.9050, 14.4900], [120.9200, 14.4900], [120.9200, 14.4780], [120.9050, 14.4780], [120.9050, 14.4900]]]
-        }
-      },
-      {
-        type: "Feature",
-        properties: {
-          name: "Illustrative placeholder — Ongoing example",
-          status: "Ongoing",
-          agency: "Illustrative placeholder; not an actual project",
-          is_placeholder: true,
-          milestone: "Sample feature and shape for demonstrating the portal only. This is not a real project or verified location."
-        },
-        geometry: {
-          type: "Polygon",
-          coordinates: [[[120.9620, 14.5380], [120.9780, 14.5390], [120.9770, 14.5240], [120.9610, 14.5230], [120.9620, 14.5380]]]
-        }
-      },
-      {
-        type: "Feature",
-        properties: {
-          name: "Illustrative placeholder — Completed example",
-          status: "Completed",
-          agency: "Illustrative placeholder; not an actual project",
-          is_placeholder: true,
-          milestone: "Sample feature and shape for demonstrating the portal only. This is not a real project or verified location."
-        },
-        geometry: {
-          type: "Polygon",
-          coordinates: [[[120.9600, 14.5880], [120.9680, 14.5880], [120.9680, 14.5800], [120.9600, 14.5800], [120.9600, 14.5880]]]
-        }
-      }
-    ]
-  };
 
   var map = L.map("map", { zoomControl: true }).setView(CENTER, 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -228,14 +154,13 @@
     });
   }
 
-  function styleFor(status, isPlaceholder) {
+  function styleFor(status) {
     var c = COLORS[status] || "#476069";
     return {
       color: c,
       weight: 2,
-      dashArray: isPlaceholder ? "6 5" : null,
       fillColor: c,
-      fillOpacity: isPlaceholder ? 0.16 : 0.35
+      fillOpacity: 0.35
     };
   }
 
@@ -243,7 +168,6 @@
     return '<div class="popup"><h3>' + esc(p.name) + "</h3>" +
       "<p>" + esc(statusText(p.status)) + (p.year ? ", " + esc(p.year) : "") + "</p>" +
       (p.area_ha != null ? "<p>" + esc(p.area_ha) + " " + (currentLanguage === "fil" ? "ha na lawak ng proyekto" : "ha project area") + "</p>" : "") +
-      (p.is_placeholder ? "<p><strong>Illustrative placeholder — not a real project or boundary.</strong></p>" : "") +
       (p.agency ? "<p>" + esc(p.agency) + "</p>" : "") + "</div>";
   }
 
@@ -279,8 +203,7 @@
         btn.style.setProperty("--c", COLORS[p.status] || "");
         btn.innerHTML = '<span class="name">' + esc(p.name) + "</span>" +
           '<span class="meta">' + esc(statusText(p.status)) +
-          (p.area_ha != null ? " · " + esc(p.area_ha) + " " + (currentLanguage === "fil" ? "ha na lawak ng proyekto" : "ha project area") : "") + "</span>" +
-          (p.is_placeholder ? '<span class="placeholder-tag">Illustrative sample — not a real project</span>' : "");
+          (p.area_ha != null ? " · " + esc(p.area_ha) + " " + (currentLanguage === "fil" ? "ha na lawak ng proyekto" : "ha project area") : "");
         btn.addEventListener("click", function () { focusProject(id, btn); });
         li.appendChild(btn);
       } else {
@@ -325,15 +248,14 @@
   }
 
   function updateStats(shown) {
-    var officialRecords = shown.filter(function (f) { return !f.properties.is_placeholder; });
-    var area = officialRecords.reduce(function (sum, f) { return sum + (Number(f.properties.area_ha) || 0); }, 0);
-    var mapped = officialRecords.filter(function (f) { return Boolean(f.geometry); }).length;
+    var area = shown.reduce(function (sum, f) { return sum + (Number(f.properties.area_ha) || 0); }, 0);
+    var mapped = shown.filter(function (f) { return Boolean(f.geometry); }).length;
     document.getElementById("stat-count").textContent = shown.length;
     document.getElementById("stat-area").textContent = area.toFixed(1);
     document.getElementById("stat-done").textContent = mapped;
   }
 
-  function load(data, isFallback) {
+  function load(data) {
     var seenIds = {};
     features = (data.features || []).filter(function (f) {
       var p = f.properties || {};
@@ -374,7 +296,7 @@
     features.forEach(function (f, i) {
       f._id = i;
       if (f.geometry) {
-        var layer = L.geoJSON(f, { style: styleFor(f.properties.status, f.properties.is_placeholder) });
+        var layer = L.geoJSON(f, { style: styleFor(f.properties.status) });
         layer.bindPopup(popupHtml(f.properties), {
           maxWidth: 240,
           minWidth: 0,
@@ -397,15 +319,7 @@
       map.fitBounds(L.featureGroup(mappedLayers).getBounds(), { padding: [40, 40] });
     }
 
-    var hasPlaceholders = features.some(function (f) { return f.properties && f.properties.is_placeholder; });
-    if (isFallback) {
-      noteEl.hidden = true;
-    } else if (hasPlaceholders) {
-      noteEl.textContent = "Illustrative placeholders shown; PRA boundaries are unavailable.";
-      noteEl.hidden = false;
-    } else {
-      noteEl.hidden = true;
-    }
+    noteEl.hidden = true;
   }
 
   document.querySelectorAll(".filters input").forEach(function (input) {
@@ -470,11 +384,9 @@
 
   applyTranslations();
 
-  fetch(DATA_URL)
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
-    .then(function (data) { load(data, false); })
-    .catch(function () { load(FALLBACK, true); });
+  if (!window.BAYBAY_DATA) {
+    listEl.innerHTML = '<li class="project-record"><h2 class="name">Project data unavailable</h2></li>';
+    return;
+  }
+  load(window.BAYBAY_DATA);
 })();

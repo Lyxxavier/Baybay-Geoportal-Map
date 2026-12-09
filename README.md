@@ -2,18 +2,18 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects list loads `data/Official-GeoPortal.geojson` directly and normalizes project statuses and reported areas. The supplied data contains no feature boundaries, so records are listed but are not drawn on the map.
+> **Status:** The Projects list loads `data/projects.js` directly and normalizes project statuses and reported areas. The supplied data contains no feature boundaries, so records are listed but are not drawn on the map.
 
 ## What you can do on the map
 
 - Review the supplied official GeoJSON project records; verify source coverage and geometry before treating the inventory as complete.
 - Filter by **Planned**, **Ongoing**, or **Completed**; search by project name, status, or proponent.
 - The picker shows up to six matching projects at a time. Search across the full list to find projects beyond the first six; the map and totals reflect all matches.
-- See the total PRA-reported area and count of verified PRA boundaries; illustrative placeholder areas are excluded from the total.
+- See the total PRA-reported area and the number of records with mapped boundaries.
 
 ## Site tabs
 
-- **Projects** contains the Manila Bay map and currently loaded GeoJSON project records.
+- **Projects** contains the Manila Bay map and currently loaded project records.
 - **Advocacy** presents Manila Bay para sa Tao advocacy information, photographs, and supplied reading/video links.
 - The project list can be searched by project name, status, or proponent. Status filters and Reset update the list and summary.
 
@@ -27,7 +27,7 @@ Baybay-Geoportal-Map/
 ├── images/
 │   └── advocacy/       Advocacy photographs
 ├── data/
-│   └── Official-GeoPortal.geojson  Official source data
+│   └── projects.js  Official source data formatted for the browser
 └── README.md           This file
 ```
 
@@ -42,7 +42,7 @@ cd Baybay-Geoportal-Map
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The app loads `data/Official-GeoPortal.geojson`.
+Then open <http://localhost:8000>. The app loads `data/projects.js`.
 
 ## Publish it (Vercel)
 
@@ -59,9 +59,9 @@ Every later push to the main branch redeploys automatically. GitHub Pages or any
 
 ## Updating the data
 
-The map reads `data/Official-GeoPortal.geojson`. Replace this file when the official source is updated.
+The map reads `data/projects.js`. Replace this file when the official source is updated.
 
-A single GeoJSON file is sufficient for dozens of read-only projects; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
+A single JavaScript data file is sufficient for these read-only project records; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
 
 ### Required format
 
@@ -122,7 +122,7 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 ## Data source and licensing
 
-The Projects view loads supplied GeoJSON records from `data/Official-GeoPortal.geojson`. It does not add sample projects or inferred boundaries. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for source and geometry status.
+The Projects view loads supplied records from `data/projects.js`. It does not add sample projects or inferred boundaries. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for source and geometry status.
 
 | Item                         | Details                         |
 |------------------------------|---------------------------------|
