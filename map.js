@@ -384,9 +384,13 @@
 
   applyTranslations();
 
-  if (!window.BAYBAY_DATA) {
-    listEl.innerHTML = '<li class="project-record"><h2 class="name">Project data unavailable</h2></li>';
-    return;
-  }
-  load(window.BAYBAY_DATA);
+  fetch("data/Official-GeoPortal.geojson")
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (data) { load(data); })
+    .catch(function () {
+      listEl.innerHTML = '<li class="project-record"><h2 class="name">Project data unavailable</h2></li>';
+    });
 })();
