@@ -492,7 +492,7 @@ main { flex: 1 0 auto; }
   padding: 3.25rem clamp(2rem, 9vw, 8.5rem);
   background:
     linear-gradient(90deg, rgba(246,242,232,.98) 0%, rgba(246,242,232,.94) 68%, rgba(228,238,240,.72) 100%),
-    url("images/advocacy/511144462_10164225034336977_395314151377415808_n.jpg") center 58% / cover no-repeat;
+    url("images/advocacy/3.jpg") center 58% / cover no-repeat;
 }
 .project-hero-copy { position: relative; z-index: 2; max-width: 760px; }
 .project-hero-copy .eyebrow {
@@ -651,7 +651,7 @@ main { flex: 1 0 auto; }
   padding: 2.25rem 1.75rem;
   background:
     linear-gradient(90deg, rgba(246,242,232,.98) 0%, rgba(246,242,232,.86) 100%),
-    url("images/advocacy/511144462_10164225034336977_395314151377415808_n.jpg") center / cover no-repeat;
+    url("images/advocacy/3.jpg") center / cover no-repeat;
 }
 .project-hero h1 { font-size: clamp(2.25rem, 12vw, 4rem); }
 .project-hero-mark { display: none; }
