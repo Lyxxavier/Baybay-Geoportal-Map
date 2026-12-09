@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "data/reclamation-projects.geojson";
+  var DATA_URL = "data/Official-GeoPortal.geojson";
   var MAX_VISIBLE_PROJECTS = 6;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
@@ -105,6 +105,122 @@
   var noteEl = document.getElementById("data-note");
   var searchEl = document.getElementById("project-search");
   var resultSummaryEl = document.getElementById("result-summary");
+  var languageToggle = document.getElementById("language-toggle");
+  var currentLanguage = "en";
+
+  try {
+    currentLanguage = localStorage.getItem("baybay-language") === "fil" ? "fil" : "en";
+  } catch (e) {}
+
+  var translations = {
+    fil: {
+      "tabs.projects": "Mga Proyekto",
+      "tabs.advocacy": "Adbokasiya",
+      "skip": "Lumaktaw sa mapa",
+      "languageLabel": "Ingles",
+      "languageSwitch": "Lumipat sa Ingles",
+      "projects.title": "Mga proyektong reklamasyon sa paligid ng Manila Bay",
+      "projects.lead": "Alamin kung saan nangyayari o naganap ang reklamasyon. Pumili ng proyekto upang i-zoom ito.",
+      "projects.eyebrow": "Manila Bay Geoportal",
+      "projects.heroTitle": "Manila Bay para sa Tao, Hindi sa Negosyo!",
+      "projects.heroLead": "Tuklasin ang mga proyekto ng reklamasyon, iniulat na lawak, at magagamit na tala ng proyekto sa buong Manila Bay.",
+      "projects.heroAction": "Tingnan ang mga proyekto",
+      "stats.projects": "Mga Proyekto",
+      "stats.area": "Iniulat na lawak (ha)",
+      "stats.mapped": "Mga hangganang mapa",
+      "filters.legend": "Ipakita ang kalagayan ng proyekto",
+      "statuses.Planned": "Nakaplano",
+      "statuses.Ongoing": "Kasalukuyan",
+      "statuses.Completed": "Natapos",
+      "search.placeholder": "Maghanap ng proyekto",
+      "search.label": "Maghanap ayon sa pangalan, kalagayan, o proponent",
+      "advocacy.issue1": "Paano nakakaapekto ang reklamasyon sa Manila Bay sa mga pamayanang mangingisda sa Cavite at Bulacan",
+      "advocacy.issue2": "Mga legal na hamon at desisyon ng Korte Suprema tungkol sa rehabilitasyon ng baybayin",
+      "advocacy.issue3": "Mga panukala ng mga mangingisda para sa rehabilitasyon ng dagat bilang alternatibo sa komersyal na pag-unlad",
+      "advocacy.voice1": "Basahin ang ulat tungkol sa mga mangingisdang Zambales na lumahok sa protesta laban sa reklamasyon",
+      "advocacy.voice2": "Panoorin ang panayam kay Benny ng Pangisda Bulacan tungkol sa reklamasyon sa Manila Bay",
+      "advocacy.voice3": "Tingnan ang mga larawan ng protesta ng mga mangingisda sa Manila Bay",
+      "advocacy.caption1": "Nanawagan ang mga miyembro ng komunidad na wakasan ang reklamasyon at seabed quarrying.",
+      "advocacy.caption2": "Dinala ng mga mangingisda ang mensaheng “Manila Bay para sa Tao” sa dagat.",
+      "advocacy.caption3": "Nagtipon ang maliliit na bangka ng mangingisda sa Manila Bay sa panahon ng isang fluvial na protesta.",
+      "advocacy.sourcesText": "Nagbibigay ang mga link na ito ng ulat at pananaw sa adbokasiya. Ang mga legal na isyu at alternatibong panukalang rehabilitasyon sa itaas ay mga paksa para sa karagdagang pananaliksik.",
+      "advocacy.callout": "Sukatin ang bawat desisyon sa kung paano nito pinaglilingkuran ang mga tao at pinapanatili ang tubig na kanilang pinagmumulan ng kabuhayan.",
+      "filters.reset": "I-reset",
+      "projects.empty": "Walang proyekto na tumutugma sa paghahanap at mga filter. Alisin ang paghahanap o i-reset ang mga filter.",
+      "advocacy.eyebrow": "Adbokasiya ng mga mangingisda",
+      "advocacy.title": "Tumayo kasama ang mga pamayanang nasa baybayin",
+      "advocacy.intro": "Ang Manila Bay para sa Tao ay isang kampanya ng mga mangingisda at pamayanang tumututol sa reklamasyon at seabed quarrying, lalo na sa Manila Bay, Bulacan, Cavite, at Zambales.",
+      "advocacy.positionTitle": "Posisyon ng Manila Bay para sa Tao",
+      "advocacy.positionText": "Tumutol ang kampanya sa mga proyekto ng reklamasyon at seabed quarrying sa Pilipinas. Nakatuon ang adbokasiya sa mga pangangailangan at kabuhayan ng maliliit na pamayanang mangingisda na apektado ng pag-unlad sa baybayin.",
+      "advocacy.issuesTitle": "Mga pangunahing isyung dapat tuklasin",
+      "advocacy.voicesTitle": "Matuto mula sa mga tinig ng komunidad",
+      "advocacy.galleryTitle": "Mga tinig ng komunidad sa aksyon",
+      "advocacy.sourcesTitle": "Mga sanggunian at karagdagang panoorin",
+      "about.mapTitle": "Ipinapakita ng mapa",
+      "about.mapText": "Nilo-load ang opisyal na GeoJSON record set, ngunit wala pang magagamit na hangganan ng proyekto. Ang mga record na walang geometry ay nakalista ngunit hindi inilalagay sa mapa.",
+      "about.dataTitle": "Tungkol sa datos",
+      "about.dataText": "Ang impormasyong ito ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA). Ito ay isang interface ng imbentaryo at hindi dapat ituring na kumpletong beripikadong imbentaryo ng Manila Bay hangga’t hindi nakumpirma ang saklaw at geometry.",
+      "footer.prefix": "Baybay Geoportal. Ang mga record ng proyekto ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA).",
+      "footer.verify": "Beripikahin ang datos ng hangganan at mga tuntunin ng pinagmulan bago ilathala.",
+      "footer.code": "Website code:",
+      "footer.tiles": "Mga tile ng mapa ©",
+      "details.summary": "Mga detalye ng proyekto",
+      "details.projectId": "ID ng Proyekto:",
+      "details.lgu": "LGU:",
+      "details.proponents": "Mga Proponent:",
+      "details.purpose": "Layunin:",
+      "details.description": "Paglalarawan:",
+      "details.recordedStatus": "Naitala na kalagayan:",
+      "projects.notReported": "Hindi iniulat ang lawak",
+      "projects.reportedArea": "ha na iniulat na lawak",
+      "projects.projectArea": "ha na lawak ng proyekto",
+      "projects.showing": "Ipinapakita ang",
+      "projects.of": "ng",
+      "projects.searchHint": "— maghanap upang makita ang iba.",
+      "projects.noSearchHint": ".",
+      "projects.notProvided": "Hindi ibinigay",
+      "languageSwitchEnglish": "Lumipat sa Ingles"
+    }
+  };
+
+  function translate(key, fallback) {
+    return currentLanguage === "fil" && translations.fil[key] ? translations.fil[key] : fallback;
+  }
+
+  function statusText(status) {
+    if (currentLanguage !== "fil") return status;
+    return translate("statuses." + status, status);
+  }
+
+  function applyTranslations() {
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n");
+      if (!element.dataset.i18nEnglish) element.dataset.i18nEnglish = element.textContent;
+      element.textContent = currentLanguage === "fil" && translations.fil[key] ? translations.fil[key] : element.dataset.i18nEnglish;
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n-placeholder");
+      element.placeholder = translate(key, "Search projects");
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n-aria");
+      element.setAttribute("aria-label", translate(key, "Switch to Filipino"));
+    });
+
+    if (languageToggle) {
+      var isFilipino = currentLanguage === "fil";
+      languageToggle.setAttribute("aria-pressed", isFilipino ? "true" : "false");
+      languageToggle.setAttribute("aria-label", isFilipino ? "Lumipat sa Ingles" : "Switch to Filipino");
+      var label = languageToggle.querySelector("span:last-child");
+      if (label) label.textContent = isFilipino ? "Ingles" : "Filipino";
+      var badge = languageToggle.querySelector("span:first-child");
+      if (badge) badge.textContent = isFilipino ? "FIL" : "EN";
+    }
+
+    render();
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -125,8 +241,8 @@
 
   function popupHtml(p) {
     return '<div class="popup"><h3>' + esc(p.name) + "</h3>" +
-      "<p>" + esc(p.status) + (p.year ? ", " + esc(p.year) : "") + "</p>" +
-      (p.area_ha != null ? "<p>" + esc(p.area_ha) + " ha project area</p>" : "") +
+      "<p>" + esc(statusText(p.status)) + (p.year ? ", " + esc(p.year) : "") + "</p>" +
+      (p.area_ha != null ? "<p>" + esc(p.area_ha) + " " + (currentLanguage === "fil" ? "ha na lawak ng proyekto" : "ha project area") + "</p>" : "") +
       (p.is_placeholder ? "<p><strong>Illustrative placeholder — not a real project or boundary.</strong></p>" : "") +
       (p.agency ? "<p>" + esc(p.agency) + "</p>" : "") + "</div>";
   }
@@ -162,8 +278,8 @@
         btn.type = "button";
         btn.style.setProperty("--c", COLORS[p.status] || "");
         btn.innerHTML = '<span class="name">' + esc(p.name) + "</span>" +
-          '<span class="meta">' + esc(p.status) +
-          (p.area_ha != null ? " · " + esc(p.area_ha) + " ha project area" : "") + "</span>" +
+          '<span class="meta">' + esc(statusText(p.status)) +
+          (p.area_ha != null ? " · " + esc(p.area_ha) + " " + (currentLanguage === "fil" ? "ha na lawak ng proyekto" : "ha project area") : "") + "</span>" +
           (p.is_placeholder ? '<span class="placeholder-tag">Illustrative sample — not a real project</span>' : "");
         btn.addEventListener("click", function () { focusProject(id, btn); });
         li.appendChild(btn);
@@ -172,15 +288,15 @@
         record.className = "project-record";
         record.style.setProperty("--c", COLORS[p.status] || "");
         record.innerHTML = '<h2 class="name">' + esc(p.name) + "</h2>" +
-          '<p class="meta">' + esc(p.status) +
-          (p.area_ha != null ? " · " + esc(p.area_ha) + " ha reported area" : " · Area not reported") + "</p>" +
-          '<details class="record-details"><summary>Project details</summary>' +
-          (p.project_id ? '<p class="record-detail"><strong>Project ID:</strong> ' + esc(p.project_id) + "</p>" : "") +
-          (p.lgu ? '<p class="record-detail"><strong>LGU:</strong> ' + esc(p.lgu) + "</p>" : "") +
-          (p.agency ? '<p class="record-detail"><strong>Proponents:</strong> ' + esc(p.agency) + "</p>" : "") +
-          (p.purpose ? '<p class="record-detail"><strong>Purpose:</strong> ' + esc(p.purpose) + "</p>" : "") +
-          (p.description ? '<p class="record-detail"><strong>Description:</strong> ' + esc(p.description) + "</p>" : "") +
-          '<p class="record-detail"><strong>Recorded status:</strong> ' + esc(p.raw_status || "Not provided") +
+          '<p class="meta">' + esc(statusText(p.status)) +
+          (p.area_ha != null ? " · " + esc(p.area_ha) + " " + translate("projects.reportedArea", "ha reported area") : " · " + translate("projects.notReported", "Area not reported")) + "</p>" +
+          '<details class="record-details"><summary>' + translate("details.summary", "Project details") + "</summary>" +
+          (p.project_id ? '<p class="record-detail"><strong>' + translate("details.projectId", "Project ID:") + "</strong> " + esc(p.project_id) + "</p>" : "") +
+          (p.lgu ? '<p class="record-detail"><strong>' + translate("details.lgu", "LGU:") + "</strong> " + esc(p.lgu) + "</p>" : "") +
+          (p.agency ? '<p class="record-detail"><strong>' + translate("details.proponents", "Proponents:") + "</strong> " + esc(p.agency) + "</p>" : "") +
+          (p.purpose ? '<p class="record-detail"><strong>' + translate("details.purpose", "Purpose:") + "</strong> " + esc(p.purpose) + "</p>" : "") +
+          (p.description ? '<p class="record-detail"><strong>' + translate("details.description", "Description:") + "</strong> " + esc(p.description) + "</p>" : "") +
+          '<p class="record-detail"><strong>' + translate("details.recordedStatus", "Recorded status:") + "</strong> " + esc(p.raw_status || translate("projects.notProvided", "Not provided")) +
           (p.status_date ? " · " + esc(p.status_date) : "") + "</p>" +
           (p.source_url ? '<a class="record-source" href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Read PRA source<span class="sr-only"> (opens in a new tab)</span></a>' : "") +
           "</details>";
@@ -190,8 +306,10 @@
     });
 
     emptyEl.hidden = matches.length > 0;
-    resultSummaryEl.textContent = "Showing " + listed.length + " of " + matches.length +
-      " matching projects" + (matches.length > MAX_VISIBLE_PROJECTS ? " — search to find others." : ".");
+    resultSummaryEl.textContent = (currentLanguage === "fil" ? "Ipinapakita ang " : "Showing ") + listed.length +
+      (currentLanguage === "fil" ? " ng " : " of ") + matches.length +
+      (currentLanguage === "fil" ? " tumutugmang proyekto" : " matching projects") +
+      (matches.length > MAX_VISIBLE_PROJECTS ? (currentLanguage === "fil" ? " — maghanap upang makita ang iba." : " — search to find others.") : ".");
     updateStats(matches);
   }
 
@@ -325,6 +443,14 @@
     if (target === "projects") window.setTimeout(function () { map.invalidateSize(); }, 0);
   }
 
+  if (languageToggle) {
+    languageToggle.addEventListener("click", function () {
+      currentLanguage = currentLanguage === "fil" ? "en" : "fil";
+      try { localStorage.setItem("baybay-language", currentLanguage); } catch (e) {}
+      applyTranslations();
+    });
+  }
+
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-button"));
   tabs.forEach(function (button) {
     button.addEventListener("click", function () { activateTab(button); });
@@ -341,6 +467,8 @@
       activateTab(tabs[nextIndex]);
     });
   });
+
+  applyTranslations();
 
   fetch(DATA_URL)
     .then(function (r) {

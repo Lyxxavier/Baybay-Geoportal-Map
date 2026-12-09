@@ -8,143 +8,161 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600..800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261210p">
 </head>
 <body>
-  <a class="skip" href="#map">Skip to map</a>
+  <a class="skip" href="#map" data-i18n="skip">Skip to map</a>
 
   <header class="site-header">
     <a class="brand" href="#top">Baybay Geoportal</a>
     <nav aria-label="Main" class="tab-nav" role="tablist">
-      <button class="tab-button active" type="button" id="tab-projects" role="tab" aria-selected="true" aria-controls="projects" data-tab="projects">Projects</button>
-      <button class="tab-button" type="button" id="tab-advocacy" role="tab" aria-selected="false" aria-controls="advocacy" data-tab="advocacy" tabindex="-1">Advocacy</button>
+      <button class="tab-button active" type="button" id="tab-projects" role="tab" aria-selected="true" aria-controls="projects" data-tab="projects" data-i18n="tabs.projects">Projects</button>
+      <button class="tab-button" type="button" id="tab-advocacy" role="tab" aria-selected="false" aria-controls="advocacy" data-tab="advocacy" tabindex="-1" data-i18n="tabs.advocacy">Advocacy</button>
+      <button class="language-toggle" type="button" id="language-toggle" aria-pressed="false" aria-label="Switch to Filipino" data-i18n-aria="languageSwitch">
+        <span aria-hidden="true">EN</span>
+        <span data-i18n="languageLabel">Filipino</span>
+      </button>
     </nav>
   </header>
 
   <main id="top">
     <section class="tab-panel active portal" id="projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" aria-label="Reclamation projects">
+      <header class="project-hero">
+        <div class="project-hero-copy">
+          <p class="eyebrow" data-i18n="projects.eyebrow">Manila Bay Geoportal</p>
+          <h1 data-i18n="projects.heroTitle">Manila Bay for the People, Not for Business.</h1>
+          <p data-i18n="projects.heroLead">Explore reclamation projects, reported areas, and available project records across Manila Bay.</p>
+          <a class="hero-action" href="#project-workspace" data-i18n="projects.heroAction">View the projects</a>
+        </div>
+        <div class="project-hero-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </header>
+
+      <div class="portal-layout" id="project-workspace">
       <aside class="panel">
-        <h1>Reclamation projects around Manila Bay</h1>
-        <p class="lead">See where land is being, or has been, reclaimed from the sea. Pick a project to zoom to it.</p>
+        <h1 data-i18n="projects.title">Reclamation projects around Manila Bay</h1>
+        <p class="lead" data-i18n="projects.lead">See where land is being, or has been, reclaimed from the sea. Pick a project to zoom to it.</p>
 
         <dl class="stats" id="stats" aria-live="polite">
-          <div><dt>Projects</dt><dd id="stat-count">–</dd></div>
-          <div><dt>Reported area (ha)</dt><dd id="stat-area">–</dd></div>
-          <div><dt>Mapped boundaries</dt><dd id="stat-done">–</dd></div>
+          <div><dt data-i18n="stats.projects">Projects</dt><dd id="stat-count">–</dd></div>
+          <div><dt data-i18n="stats.area">Reported area (ha)</dt><dd id="stat-area">–</dd></div>
+          <div><dt data-i18n="stats.mapped">Mapped boundaries</dt><dd id="stat-done">–</dd></div>
         </dl>
 
         <fieldset class="filters">
-          <legend>Show project status</legend>
-          <label class="chip" data-status="Planned"><input type="checkbox" value="Planned" checked><span>Planned</span></label>
-          <label class="chip" data-status="Ongoing"><input type="checkbox" value="Ongoing" checked><span>Ongoing</span></label>
-          <label class="chip" data-status="Completed"><input type="checkbox" value="Completed" checked><span>Completed</span></label>
+          <legend data-i18n="filters.legend">Show project status</legend>
+          <label class="chip" data-status="Planned"><input type="checkbox" value="Planned" checked><span data-i18n="statuses.Planned">Planned</span></label>
+          <label class="chip" data-status="Ongoing"><input type="checkbox" value="Ongoing" checked><span data-i18n="statuses.Ongoing">Ongoing</span></label>
+          <label class="chip" data-status="Completed"><input type="checkbox" value="Completed" checked><span data-i18n="statuses.Completed">Completed</span></label>
         </fieldset>
 
         <div class="project-tools">
           <label class="search-field" for="project-search">
-            <span class="sr-only">Search projects by name, status, or proponent</span>
-            <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+            <span class="sr-only" data-i18n="search.label">Search projects by name, status, or proponent</span>
+            <input id="project-search" type="search" placeholder="Search projects" autocomplete="off" data-i18n-placeholder="search.placeholder">
           </label>
-          <button class="reset-button" id="reset-filters" type="button">Reset</button>
+          <button class="reset-button" id="reset-filters" type="button" data-i18n="filters.reset">Reset</button>
         </div>
         <p class="result-summary" id="result-summary" aria-live="polite"></p>
         <ul class="project-list" id="project-list"></ul>
-        <p class="empty" id="empty" hidden>No projects match your search and stage filters. Clear the search or reset the filters to see projects.</p>
+        <p class="empty" id="empty" hidden data-i18n="projects.empty">No projects match your search and stage filters. Clear the search or reset the filters to see projects.</p>
       </aside>
 
       <div class="map-wrap">
         <div id="map" role="application" aria-label="Map of reclamation project records around Manila Bay"></div>
         <p class="data-note" id="data-note" hidden></p>
       </div>
+      </div>
     </section>
 
     <section class="tab-panel advocacy-panel" id="advocacy" role="tabpanel" aria-labelledby="tab-advocacy" tabindex="0" aria-label="Advocacy">
       <div class="content-shell">
         <div class="section-intro">
-          <p class="eyebrow">Fisherfolk advocacy</p>
-          <h2>Stand with coastal communities</h2>
-          <p>Manila Bay para sa Tao is a fisherfolk and community campaign opposing land reclamation and seabed quarrying, particularly in Manila Bay, Bulacan, Cavite, and Zambales.</p>
+          <p class="eyebrow" data-i18n="advocacy.eyebrow">Fisherfolk advocacy</p>
+          <h2 data-i18n="advocacy.title">Stand with coastal communities</h2>
+          <p data-i18n="advocacy.intro">Manila Bay para sa Tao is a fisherfolk and community campaign opposing land reclamation and seabed quarrying, particularly in Manila Bay, Bulacan, Cavite, and Zambales.</p>
         </div>
 
         <div class="advocacy-grid">
           <article class="advocacy-card highlight">
-            <h3>Manila Bay para sa Tao’s position</h3>
-            <p>The campaign opposes reclamation and seabed quarrying projects across the Philippines. Its advocacy centers the concerns and livelihoods of small-scale fishing communities affected by coastal development.</p>
+            <h3 data-i18n="advocacy.positionTitle">Manila Bay para sa Tao’s position</h3>
+            <p data-i18n="advocacy.positionText">The campaign opposes reclamation and seabed quarrying projects across the Philippines. Its advocacy centers the concerns and livelihoods of small-scale fishing communities affected by coastal development.</p>
           </article>
 
           <article class="advocacy-card">
-            <h3>Key issues to explore</h3>
+            <h3 data-i18n="advocacy.issuesTitle">Key issues to explore</h3>
             <ul>
-              <li>How Manila Bay reclamation affects fishing communities in Cavite and Bulacan</li>
-              <li>Legal challenges and Supreme Court rulings concerning coastal rehabilitation</li>
-              <li>Fisherfolk proposals for marine rehabilitation as an alternative to commercial development</li>
+              <li data-i18n="advocacy.issue1">How Manila Bay reclamation affects fishing communities in Cavite and Bulacan</li>
+              <li data-i18n="advocacy.issue2">Legal challenges and Supreme Court rulings concerning coastal rehabilitation</li>
+              <li data-i18n="advocacy.issue3">Fisherfolk proposals for marine rehabilitation as an alternative to commercial development</li>
             </ul>
           </article>
 
           <article class="advocacy-card">
-            <h3>Learn from community voices</h3>
+            <h3 data-i18n="advocacy.voicesTitle">Learn from community voices</h3>
             <ul>
-              <li>Read reporting on Zambales fisherfolk joining protests against reclamation</li>
-              <li>Watch an interview with Benny of Pangisda Bulacan about Manila Bay reclamation</li>
-              <li>See footage of fisherfolk protests in Manila Bay</li>
+              <li data-i18n="advocacy.voice1">Read reporting on Zambales fisherfolk joining protests against reclamation</li>
+              <li data-i18n="advocacy.voice2">Watch an interview with Benny of Pangisda Bulacan about Manila Bay reclamation</li>
+              <li data-i18n="advocacy.voice3">See footage of fisherfolk protests in Manila Bay</li>
             </ul>
           </article>
         </div>
 
         <section class="advocacy-gallery" aria-labelledby="advocacy-gallery-title">
-          <h3 id="advocacy-gallery-title">Community voices in action</h3>
+          <h3 id="advocacy-gallery-title" data-i18n="advocacy.galleryTitle">Community voices in action</h3>
           <div class="gallery-grid">
             <figure>
               <img src="images_pangisda/483525941_1097463205750891_2226409551872147317_n.jpg" alt="Fisherfolk and community members at a protest holding a banner calling for no reclamation and seabed quarrying">
-              <figcaption>Community members call for an end to reclamation and seabed quarrying.</figcaption>
+              <figcaption data-i18n="advocacy.caption1">Community members call for an end to reclamation and seabed quarrying.</figcaption>
             </figure>
             <figure>
               <img src="images_pangisda/511131198_10163509932995168_6513476114418266549_n.jpg" alt="Fisherfolk on Manila Bay holding a sign that reads Manila Bay para sa Tao">
-              <figcaption>Fisherfolk bring the message “Manila Bay para sa Tao” onto the bay.</figcaption>
+              <figcaption data-i18n="advocacy.caption2">Fisherfolk bring the message “Manila Bay para sa Tao” onto the bay.</figcaption>
             </figure>
             <figure>
               <img src="images_pangisda/511144462_10164225034336977_395314151377415808_n.jpg" alt="A flotilla of small fishing boats on Manila Bay near a large work barge">
-              <figcaption>Small fishing boats gather on Manila Bay during a fluvial protest.</figcaption>
+              <figcaption data-i18n="advocacy.caption3">Small fishing boats gather on Manila Bay during a fluvial protest.</figcaption>
             </figure>
           </div>
         </section>
 
         <section class="advocacy-sources" aria-labelledby="advocacy-sources-title">
-          <h3 id="advocacy-sources-title">Sources and further viewing</h3>
+          <h3 id="advocacy-sources-title" data-i18n="advocacy.sourcesTitle">Sources and further viewing</h3>
           <ul>
             <li><a href="https://newsinfo.inquirer.net/1736877/zambales-fisherfolk-join-protests-vs-reclamation" target="_blank" rel="noopener noreferrer">Inquirer: Zambales fisherfolk join protests vs. reclamation</a></li>
             <li><a href="https://www.youtube.com/watch?v=w9ybEiN3aXg" target="_blank" rel="noopener noreferrer">YouTube video shared as an advocacy reference</a></li>
             <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/panoodin-panayam-kay-benny-ng-pangisda-bulacan-ang-reklamasyon-sa-manila-bay-lal/699144832846766/" target="_blank" rel="noopener noreferrer">Manila Bay para sa Tao: interview with Benny Ng of Pangisda Bulacan</a></li>
             <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/fluvial-protest-in-manila-bayfishers-protest-in-manila-bay-near-the-new-airport-/2550612041975430/" target="_blank" rel="noopener noreferrer">Manila Bay para sa Tao: fluvial protest in Manila Bay</a></li>
           </ul>
-          <p>These links provide reporting and advocacy perspectives. The legal issues and alternative rehabilitation proposals listed above are topics for further research.</p>
+          <p data-i18n="advocacy.sourcesText">These links provide reporting and advocacy perspectives. The legal issues and alternative rehabilitation proposals listed above are topics for further research.</p>
         </section>
 
         <div class="callout-band">
-          <p>Let every decision be measured by how well it serves the people and sustains the waters they depend on.</p>
+          <p data-i18n="advocacy.callout">Let every decision be measured by how well it serves the people and sustains the waters they depend on.</p>
         </div>
       </div>
     </section>
 
     <section class="about tab-panel active" id="about" data-tab="projects">
       <div>
-        <h2>What the map shows</h2>
-<p>The official GeoJSON record set is loaded, but project boundaries are not currently available. Records without geometry are listed but are not drawn on the map.</p>
+        <h2 data-i18n="about.mapTitle">What the map shows</h2>
+<p data-i18n="about.mapText">The official GeoJSON record set is loaded, but project boundaries are not currently available. Records without geometry are listed but are not drawn on the map.</p>
       </div>
       <div>
-        <h2>About the data</h2>
-<p>This view uses the supplied official GeoJSON project records. It is a project-inventory interface and should not be treated as a complete verified Manila Bay inventory until the source, coverage, and geometry are confirmed.</p>
+        <h2 data-i18n="about.dataTitle">About the data</h2>
+<p data-i18n="about.dataText">This information is based on the official data of the Philippine Reclamation Authority (PRA). It is a project inventory interface and should not be treated as a complete, verified Manila Bay inventory until the coverage and geometry are confirmed.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="site-footer">
-    <p>Baybay Geoportal. Project records are loaded from <code>data/reclamation-projects.geojson</code>. Verify source terms and boundary data before publication. Website code: <a href="LICENSE">MIT License</a>. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+    <p><span data-i18n="footer.prefix">Baybay Geoportal. Project records come from the official Philippine Reclamation Authority (PRA) data.</span> <span data-i18n="footer.verify">Verify boundary data and source terms before publication.</span> <span data-i18n="footer.code">Website code:</span> <a href="LICENSE">MIT License</a>. <span data-i18n="footer.tiles">Map tiles ©</span> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="map.js?v=20261210i"></script>
+  <script src="map.js?v=20261210q"></script>
 </body>
 </html>
