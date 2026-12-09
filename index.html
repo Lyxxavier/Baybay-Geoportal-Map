@@ -19,9 +19,7 @@
     <a class="brand" href="#top">Baybay Geoportal</a>
     <nav aria-label="Main" class="tab-nav" role="tablist">
       <button class="tab-button active" type="button" id="tab-projects" role="tab" aria-selected="true" aria-controls="projects" data-tab="projects">Projects</button>
-      <button class="tab-button" type="button" id="tab-reporting" role="tab" aria-selected="false" aria-controls="reporting" data-tab="reporting" tabindex="-1">Report Violations</button>
       <button class="tab-button" type="button" id="tab-advocacy" role="tab" aria-selected="false" aria-controls="advocacy" data-tab="advocacy" tabindex="-1">Advocacy</button>
-      <button class="tab-button" type="button" id="tab-assessment" role="tab" aria-selected="false" aria-controls="assessment" data-tab="assessment" tabindex="-1">Assessments &amp; Findings</button>
     </nav>
   </header>
 
@@ -33,8 +31,8 @@
 
         <dl class="stats" id="stats" aria-live="polite">
           <div><dt>Projects</dt><dd id="stat-count">–</dd></div>
-          <div><dt>PRA-reported area (ha)</dt><dd id="stat-area">–</dd></div>
-          <div><dt>Verified PRA boundaries</dt><dd id="stat-done">–</dd></div>
+          <div><dt>Reported area (ha)</dt><dd id="stat-area">–</dd></div>
+          <div><dt>Mapped boundaries</dt><dd id="stat-done">–</dd></div>
         </dl>
 
         <fieldset class="filters">
@@ -57,83 +55,8 @@
       </aside>
 
       <div class="map-wrap">
-        <div id="map" role="application" aria-label="Map of Manila Bay with clearly marked illustrative placeholder shapes"></div>
+        <div id="map" role="application" aria-label="Map of reclamation project records around Manila Bay"></div>
         <p class="data-note" id="data-note" hidden></p>
-      </div>
-    </section>
-
-    <section class="tab-panel report-panel" id="reporting" role="tabpanel" aria-labelledby="tab-reporting" tabindex="0" aria-label="Report violations">
-      <div class="content-shell">
-        <div class="section-intro">
-          <p class="eyebrow">Citizen reporting</p>
-          <h2>Report violations to the Commission on Human Rights</h2>
-          <p>Use this form to flag environmental and human-rights concerns linked to reclamation, coastal destruction, displacement, or harassment in Manila Bay communities.</p>
-        </div>
-
-        <div class="report-grid">
-          <form class="report-form" id="reportForm">
-            <div class="form-prototype-note" role="note">
-              <strong>Prototype notice</strong>
-              <p>This page does not send or save reports. Use the preview to organize details, then submit through an official CHR channel. Avoid entering sensitive personal information here.</p>
-            </div>
-            <div class="field-row two-up">
-              <label>
-                <span>Reporter name</span>
-                <input type="text" name="reporter" placeholder="Full name or alias" />
-              </label>
-              <label>
-                <span>Contact</span>
-                <input type="text" name="contact" placeholder="Email or mobile number" />
-              </label>
-            </div>
-
-            <div class="field-row two-up">
-              <label>
-                <span>Location</span>
-                <input type="text" name="location" placeholder="Barangay / municipality / coastal area" />
-              </label>
-              <label>
-                <span>Issue type</span>
-                <select name="issueType">
-                  <option>Environmental damage</option>
-                  <option>Displacement or relocation</option>
-                  <option>Coastal encroachment</option>
-                  <option>Harassment or intimidation</option>
-                  <option>Other</option>
-                </select>
-              </label>
-            </div>
-
-            <label>
-              <span>What happened?</span>
-              <textarea name="details" rows="6" placeholder="Describe the incident, dates, affected community members, and any observed impacts." required></textarea>
-            </label>
-
-            <label>
-              <span>Evidence and supporting details</span>
-              <textarea name="evidence" rows="4" placeholder="Attach reference links, photos, geotag info, or witness statements."></textarea>
-            </label>
-
-            <div class="actions">
-              <button type="submit" class="primary-button">Preview report</button>
-              <p class="form-note">Nothing is transmitted or stored by this page.</p>
-            </div>
-            <div class="report-preview" id="reportPreview" hidden aria-live="polite"></div>
-          </form>
-
-          <aside class="info-card">
-            <h3>CHR reporting channels</h3>
-            <ul>
-              <li>Coastal communities and fisherfolk reporting environmental harm and rights violations</li>
-              <li>Documentation of displacement, unlawful land use, and livelihood impacts</li>
-              <li>Referral support when evidence suggests state or corporate accountability issues</li>
-            </ul>
-            <div class="mini-callout">
-              <strong>Important:</strong>
-              <p>Do not put yourself or others in danger while documenting incidents. Prioritize safety, evidence preservation, and support from local organizations.</p>
-            </div>
-          </aside>
-        </div>
       </div>
     </section>
 
@@ -142,13 +65,13 @@
         <div class="section-intro">
           <p class="eyebrow">Fisherfolk advocacy</p>
           <h2>Stand with coastal communities</h2>
-          <p>Pangisda Pilipinas is a national alliance of small-scale, artisanal, and subsistence fisherfolk organizations. The coalition opposes land reclamation and seabed quarrying, particularly in Manila Bay, Bulacan, Cavite, and Zambales.</p>
+          <p>Manila Bay para sa Tao is a fisherfolk and community campaign opposing land reclamation and seabed quarrying, particularly in Manila Bay, Bulacan, Cavite, and Zambales.</p>
         </div>
 
         <div class="advocacy-grid">
           <article class="advocacy-card highlight">
-            <h3>Pangisda Pilipinas’ position</h3>
-            <p>The alliance opposes reclamation and seabed quarrying projects across the Philippines. Its advocacy centers the concerns and livelihoods of small-scale fishing communities affected by coastal development.</p>
+            <h3>Manila Bay para sa Tao’s position</h3>
+            <p>The campaign opposes reclamation and seabed quarrying projects across the Philippines. Its advocacy centers the concerns and livelihoods of small-scale fishing communities affected by coastal development.</p>
           </article>
 
           <article class="advocacy-card">
@@ -193,8 +116,8 @@
           <ul>
             <li><a href="https://newsinfo.inquirer.net/1736877/zambales-fisherfolk-join-protests-vs-reclamation" target="_blank" rel="noopener noreferrer">Inquirer: Zambales fisherfolk join protests vs. reclamation</a></li>
             <li><a href="https://www.youtube.com/watch?v=w9ybEiN3aXg" target="_blank" rel="noopener noreferrer">YouTube video shared as an advocacy reference</a></li>
-            <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/panoodin-panayam-kay-benny-ng-pangisda-bulacan-ang-reklamasyon-sa-manila-bay-lal/699144832846766/" target="_blank" rel="noopener noreferrer">Pangisda Pilipinas: interview with Benny Ng of Pangisda Bulacan</a></li>
-            <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/fluvial-protest-in-manila-bayfishers-protest-in-manila-bay-near-the-new-airport-/2550612041975430/" target="_blank" rel="noopener noreferrer">Pangisda Pilipinas: fluvial protest in Manila Bay</a></li>
+            <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/panoodin-panayam-kay-benny-ng-pangisda-bulacan-ang-reklamasyon-sa-manila-bay-lal/699144832846766/" target="_blank" rel="noopener noreferrer">Manila Bay para sa Tao: interview with Benny Ng of Pangisda Bulacan</a></li>
+            <li><a href="https://www.facebook.com/PANGISDAPilipinas/videos/fluvial-protest-in-manila-bayfishers-protest-in-manila-bay-near-the-new-airport-/2550612041975430/" target="_blank" rel="noopener noreferrer">Manila Bay para sa Tao: fluvial protest in Manila Bay</a></li>
           </ul>
           <p>These links provide reporting and advocacy perspectives. The legal issues and alternative rehabilitation proposals listed above are topics for further research.</p>
         </section>
@@ -205,70 +128,23 @@
       </div>
     </section>
 
-    <section class="tab-panel assessment-panel" id="assessment" role="tabpanel" aria-labelledby="tab-assessment" tabindex="0" aria-label="Assessments and findings">
-      <div class="content-shell">
-        <div class="section-intro">
-          <p class="eyebrow">Evidence and analysis</p>
-          <h2>Assessments &amp; findings</h2>
-          <p>A side-by-side summary of two Pasay examples from the Philippine Reclamation Authority (PRA) project pages. They are part of the wider Manila Bay context, not a complete bay-wide project inventory or an independent environmental, legal, or community-impact assessment.</p>
-        </div>
-
-        <div class="pra-comparison">
-          <article class="pra-project-card">
-            <p class="assessment-label">PRA project page · 360 hectares</p>
-            <h3>Pasay Reclamation and Development Project</h3>
-            <p class="pra-location">Central Business Park-I Island A / MOA Complex, Financial Center Area, and Cultural Center of the Philippines area</p>
-            <dl class="pra-facts">
-              <div><dt>Proponents</dt><dd>Pasay City Government, in a joint venture with SM Prime Holdings Inc.</dd></div>
-              <div><dt>Proposed uses</dt><dd>Mixed-use commercial, residential, institutional, and tourism estates.</dd></div>
-              <div><dt>Land shares stated by PRA</dt><dd>PRA: 138.60 ha total share (45.60 ha net saleable; 93 ha roads and open spaces). Pasay City: 30.24 ha net saleable.</dd></div>
-              <div><dt>Progress reported as of 31 Dec 2025</dt><dd>PRA reports 360 ha reclaimed above 1.5 m MLLW, ready for horizontal construction such as roads and bridges. This does not mean all development is complete.</dd></div>
-            </dl>
-            <a class="pra-source" href="https://www.pea.gov.ph/360-hectare-pasay-reclamation-and-development-project/" target="_blank" rel="noopener noreferrer">Read the official PRA project page<span class="sr-only"> (opens in a new tab)</span></a>
-          </article>
-
-          <article class="pra-project-card">
-            <p class="assessment-label">PRA project page · 265 hectares</p>
-            <h3>Pasay Harbor City Reclamation Project</h3>
-            <p class="pra-location">Foreshore and offshore areas of Pasay City</p>
-            <dl class="pra-facts">
-              <div><dt>Proponents</dt><dd>Pasay City Government, in a joint venture with Pasay Harbor City Corporation.</dd></div>
-              <div><dt>Proposed uses</dt><dd>Mixed residential and commercial development, tourism, and theme parks.</dd></div>
-              <div><dt>Land shares stated by PRA</dt><dd>PRA: 33.39 ha net saleable. Pasay City: 22.26 ha net saleable. 79.50 ha allocated for roads and open spaces.</dd></div>
-              <div><dt>Progress reported as of 31 Dec 2025</dt><dd>PRA reports 129.23 ha of Island A remained below water level. Reclamation resumed after a suspension was lifted in November 2025; activity was expected to continue through 2026, with total completion expected by August 2028.</dd></div>
-            </dl>
-            <a class="pra-source" href="https://www.pea.gov.ph/265-hectare-pasay-harbor-city-reclamation-project/" target="_blank" rel="noopener noreferrer">Read the official PRA project page<span class="sr-only"> (opens in a new tab)</span></a>
-          </article>
-        </div>
-
-        <div class="assessment-note">
-          <strong>Source and limitations</strong>
-          <p>Source pages reviewed 14 November 2026; progress figures above are reported by PRA as of 31 December 2025. Project areas and allocations are reproduced as agency-reported figures, not independently checked. The comparison does not establish environmental effects, legal compliance, community consent, or impacts on fishing livelihoods. These two Pasay examples are not a complete Manila Bay inventory. The dashed map shapes are illustrative placeholders; PRA project boundaries are not available. See <a href="DATA_NOTICE.md">DATA_NOTICE.md</a> for data-use status.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="about tab-panel active" id="about" data-tab="projects">
       <div>
         <h2>What the map shows</h2>
-        <p>The dashed shapes are illustrative placeholders and do not represent actual projects or boundaries. The two PRA records have no verified boundaries to plot.</p>
+<p>The official GeoJSON record set is loaded, but project boundaries are not currently available. Records without geometry are listed but are not drawn on the map.</p>
       </div>
       <div>
         <h2>About the data</h2>
-        <p>The list contains two Pasay examples from PRA pages and three illustrative placeholders; it is not a complete Manila Bay inventory. Placeholder shapes are not real project boundaries.</p>
-      </div>
-      <div>
-        <h2>Update the data</h2>
-        <p>Copy <code>data/reclamation-projects.template.geojson</code> to <code>data/reclamation-projects.geojson</code>, then add one verified project feature per record. Each feature needs <code>name</code>, <code>status</code>, <code>area_ha</code>, <code>agency</code> and <code>year</code>.</p>
+<p>This view uses the supplied official GeoJSON project records. It is a project-inventory interface and should not be treated as a complete verified Manila Bay inventory until the source, coverage, and geometry are confirmed.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="site-footer">
-    <p>Baybay Geoportal. Two project records summarize PRA pages; dashed map shapes are illustrative placeholders, not actual boundaries. PRA data terms are unverified; see <a href="DATA_NOTICE.md">data notice</a>. Website code: <a href="LICENSE">MIT License</a>. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+    <p>Baybay Geoportal. Project records are loaded from <code>Official-GeoPortal.geojson</code>. Verify source terms and boundary data before publication. Website code: <a href="LICENSE">MIT License</a>. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="map.js"></script>
+  <script src="map.js?v=20261210d"></script>
 </body>
 </html>

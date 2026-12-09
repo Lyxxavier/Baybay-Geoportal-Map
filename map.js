@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "data/reclamation-projects.geojson";
+  var DATA_URL = "Official-GeoPortal.geojson";
   var MAX_VISIBLE_PROJECTS = 6;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
@@ -136,7 +136,7 @@
     return features.filter(function (f) {
       var p = f.properties || {};
       var matchesStatus = activeStatuses[p.status];
-      var searchable = [p.name, p.status, p.agency].join(" ").toLowerCase();
+      var searchable = [p.name, p.status, p.raw_status, p.agency, p.lgu, p.project_id, p.purpose, p.description].join(" ").toLowerCase();
       return matchesStatus && (!query || searchable.indexOf(query) !== -1);
     });
   }
@@ -172,10 +172,16 @@
         record.className = "project-record";
         record.style.setProperty("--c", COLORS[p.status] || "");
         record.innerHTML = '<h2 class="name">' + esc(p.name) + "</h2>" +
-          '<p class="meta">' + esc(p.status) + " · " + esc(p.area_ha) + " ha project area</p>" +
-          '<details class="record-details"><summary>Project details and source</summary>' +
+          '<p class="meta">' + esc(p.status) +
+          (p.area_ha != null ? " · " + esc(p.area_ha) + " ha reported area" : " · Area not reported") + "</p>" +
+          '<details class="record-details"><summary>Project details</summary>' +
+          (p.project_id ? '<p class="record-detail"><strong>Project ID:</strong> ' + esc(p.project_id) + "</p>" : "") +
+          (p.lgu ? '<p class="record-detail"><strong>LGU:</strong> ' + esc(p.lgu) + "</p>" : "") +
           (p.agency ? '<p class="record-detail"><strong>Proponents:</strong> ' + esc(p.agency) + "</p>" : "") +
-          (p.milestone ? '<p class="record-detail">' + esc(p.milestone) + "</p>" : "") +
+          (p.purpose ? '<p class="record-detail"><strong>Purpose:</strong> ' + esc(p.purpose) + "</p>" : "") +
+          (p.description ? '<p class="record-detail"><strong>Description:</strong> ' + esc(p.description) + "</p>" : "") +
+          '<p class="record-detail"><strong>Recorded status:</strong> ' + esc(p.raw_status || "Not provided") +
+          (p.status_date ? " · " + esc(p.status_date) : "") + "</p>" +
           (p.source_url ? '<a class="record-source" href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Read PRA source<span class="sr-only"> (opens in a new tab)</span></a>' : "") +
           "</details>";
         li.appendChild(record);
@@ -210,7 +216,42 @@
   }
 
   function load(data, isFallback) {
-    features = data.features || [];
+    var seenIds = {};
+    features = (data.features || []).filter(function (f) {
+      var p = f.properties || {};
+      if (p.id) {
+        if (seenIds[p.id]) return false;
+        seenIds[p.id] = true;
+      }
+      return true;
+    }).map(function (f) {
+      var p = f.properties || {};
+      var rawStatus = String(p.status || "").toLowerCase();
+      var status = "Planned";
+      if (rawStatus.indexOf("completed") !== -1 || rawStatus.indexOf("operational") !== -1) status = "Completed";
+      else if (rawStatus.indexOf("implementation") !== -1 || rawStatus.indexOf("impletation") !== -1 ||
+        rawStatus.indexOf("implentation") !== -1 || rawStatus.indexOf("notice") !== -1 ||
+        rawStatus.indexOf("engineering") !== -1 ||
+        rawStatus.indexOf("approved") !== -1 || rawStatus.indexOf("construction") !== -1 ||
+        rawStatus.indexOf("ongoing") !== -1) status = "Ongoing";
+
+      var reportedArea = p.area_ha_mapped != null ? p.area_ha_mapped : p.area_ha_reported;
+      var areaMatch = String(reportedArea == null ? "" : reportedArea).match(/[0-9]+(?:\.[0-9]+)?/);
+      var yearMatch = String(p.status_date || "").match(/[0-9]{4}/);
+
+      p.project_id = p.id || p.fid || null;
+      p.name = p.name || p.description || "Unnamed project";
+      p.raw_status = p.status || "";
+      p.status = status;
+      p.area_ha = areaMatch ? Number(areaMatch[0]) : null;
+      p.agency = p.proponents || p.lgu || p.agency || "";
+      p.lgu = p.lgu || "";
+      p.purpose = p.purpose || "";
+      p.description = p.description || "";
+      p.status_date = p.status_date || "";
+      p.year = yearMatch ? Number(yearMatch[0]) : null;
+      return f;
+    });
     features.forEach(function (f, i) {
       f._id = i;
       if (f.geometry) {
@@ -240,8 +281,7 @@
     var hasPlaceholders = features.some(function (f) { return f.properties && f.properties.is_placeholder; });
     var hasUnmappedRecords = features.some(function (f) { return !f.geometry; });
     if (isFallback) {
-      noteEl.textContent = "Showing built-in sample projects. The GeoJSON file could not be loaded. If you opened this page from a folder, run a local server (for example, python -m http.server).";
-      noteEl.hidden = false;
+      noteEl.hidden = true;
     } else if (hasPlaceholders) {
       noteEl.textContent = "Illustrative placeholders shown; PRA boundaries are unavailable.";
       noteEl.hidden = false;
@@ -303,35 +343,6 @@
       tabs[nextIndex].focus();
       activateTab(tabs[nextIndex]);
     });
-  });
-
-  document.getElementById("reportForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var form = event.currentTarget;
-    if (!form.reportValidity()) return;
-
-    var preview = document.getElementById("reportPreview");
-    var values = new FormData(form);
-    var fields = [
-      ["Issue type", values.get("issueType")],
-      ["Location", values.get("location") || "Not provided"],
-      ["Incident details", values.get("details") || "Not provided"],
-      ["Evidence", values.get("evidence") || "Not provided"]
-    ];
-    var heading = document.createElement("h3");
-    heading.textContent = "Report preview — not submitted";
-    var list = document.createElement("dl");
-    fields.forEach(function (field) {
-      var term = document.createElement("dt");
-      var description = document.createElement("dd");
-      term.textContent = field[0];
-      description.textContent = field[1];
-      list.appendChild(term);
-      list.appendChild(description);
-    });
-    preview.replaceChildren(heading, list);
-    preview.hidden = false;
-    preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   fetch(DATA_URL)

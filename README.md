@@ -2,20 +2,19 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects list contains two Pasay examples from Philippine Reclamation Authority (PRA) pages and three clearly labeled illustrative placeholders. It is not a complete Manila Bay inventory; placeholder shapes are not real project boundaries.
+> **Status:** The Projects list loads `Official-GeoPortal.geojson` and normalizes project statuses and reported areas. The supplied GeoJSON contains no feature boundaries, so records are listed but are not drawn on the map.
 
 ## What you can do on the map
 
-- Review two Pasay examples using PRA-published details and direct source links; the project list is not yet a complete Manila Bay inventory.
+- Review the supplied official GeoJSON project records; verify source coverage and geometry before treating the inventory as complete.
 - Filter by **Planned**, **Ongoing**, or **Completed**; search by project name, status, or proponent.
+- The picker shows up to six matching projects at a time. Search across the full list to find projects beyond the first six; the map and totals reflect all matches.
 - See the total PRA-reported area and count of verified PRA boundaries; illustrative placeholder areas are excluded from the total.
 
 ## Site tabs
 
-- **Projects** contains the Manila Bay map and currently available project records. The two Pasay records are examples, not a complete regional inventory.
-- **Report Violations** is a front-end reporting form and safety guidance. It can prepare an on-page preview but does not send or store reports; use an approved, secure reporting service before collecting sensitive information.
-- **Advocacy** presents Pangisda Pilipinas and Manila Bay para sa Tao advocacy information, photographs, and supplied reading/video links.
-- **Assessments & Findings** compares PRA-reported details for the 360-Hectare Pasay Reclamation and Development Project and the 265-Hectare Pasay Harbor City Reclamation Project. The comparison links to the source pages, dates progress statements to 31 December 2025, and is not an independent impact assessment.
+- **Projects** contains the Manila Bay map and currently loaded GeoJSON project records.
+- **Advocacy** presents Manila Bay para sa Tao advocacy information, photographs, and supplied reading/video links.
 - The project list can be searched by project name, status, or proponent. Status filters and Reset update the list and summary.
 
 ## Project structure
@@ -42,7 +41,7 @@ cd Baybay-Geoportal-Map
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. If you open `index.html` directly instead, the map shows two built-in PRA records and three clearly labeled illustrative placeholder shapes.
+Then open <http://localhost:8000>. The app loads `Official-GeoPortal.geojson` from the project root.
 
 ## Publish it (Vercel)
 
@@ -59,7 +58,7 @@ Every later push to the main branch redeploys automatically. GitHub Pages or any
 
 ## Updating the data
 
-The map optionally reads `data/reclamation-projects.geojson`. The repository includes an empty starter file at `data/reclamation-projects.template.geojson`; use it to create a GeoJSON file when verified project records and boundaries are available. When the optional file is absent or cannot be loaded, the map displays two built-in, source-attributed PRA records and three clearly labeled illustrative placeholder shapes. Placeholder shapes are for demonstrating the interface only and must not be interpreted as real project locations.
+The map reads `Official-GeoPortal.geojson` from the project root. The repository also includes `data/reclamation-projects.template.geojson` as a format reference for future verified project records and boundaries.
 
 A single GeoJSON file is sufficient for dozens of read-only projects; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
 
@@ -122,7 +121,7 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 ## Data source and licensing
 
-The map uses two built-in, source-attributed PRA project summaries and three illustrative placeholders; these are not an official dataset or geometry. The PRA information is also compared in Assessments & Findings. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for the status of the official dataset, acquisition date, and dataset terms. Record the exact dataset name, retrieval date, and license or permission terms there before adding official data to a public deployment. Do not present the official dataset as MIT-licensed unless its own terms explicitly allow that.
+The map uses two built-in, source-attributed PRA project summaries and three illustrative placeholders; these are not an official dataset or geometry. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for the status of the official dataset, acquisition date, and dataset terms. Record the exact dataset name, retrieval date, and license or permission terms there before adding official data to a public deployment. Do not present the official dataset as MIT-licensed unless its own terms explicitly allow that.
 
 | Item                         | Details                         |
 |------------------------------|---------------------------------|
@@ -131,7 +130,7 @@ The map uses two built-in, source-attributed PRA project summaries and three ill
 | Dataset name and version     | No official dataset obtained or loaded |
 | Date obtained / last update  | Not obtained |
 | Data licence / terms of use  | Not supplied or verified; no reuse permission asserted |
-| Official pages referenced   | PRA project pages for the 360-ha Pasay project and 265-ha Pasay Harbor City project; see Assessments & Findings |
+| Official pages referenced   | PRA project pages for the 360-ha Pasay project and 265-ha Pasay Harbor City project |
 | Contact for corrections      | _to be added_                   |
 
 Background map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.
