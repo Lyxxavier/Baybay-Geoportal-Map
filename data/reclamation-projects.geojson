@@ -1,0 +1,277 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_SL_036",
+        "name": "Bacoor Reclamation and Development Project",
+        "status": "Planned",
+        "area_ha": 320,
+        "agency": "Bacoor City LGU",
+        "year": 2020,
+        "lgu": "Bacoor",
+        "purpose": "Reclamation and Mixed-use Urban Development",
+        "description": "BACOOR CITY INNER ISLAND RECLAMATION",
+        "raw_status": "Application",
+        "status_date": "2020-06-19"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_SL_037",
+        "name": "Bacoor Reclamation and Development Project",
+        "status": "Planned",
+        "area_ha": 321,
+        "agency": "Bacoor City LGU",
+        "year": 2020,
+        "lgu": "Bacoor",
+        "purpose": "Reclamation and Mixed-use Urban Development",
+        "description": "BACOOR CITY INNER ISLAND RECLAMATION",
+        "raw_status": "Application",
+        "status_date": "2020-06-20"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_SL_038",
+        "name": "Bacoor Reclamation and Development Project",
+        "status": "Planned",
+        "area_ha": 322,
+        "agency": "Bacoor City LGU",
+        "year": 2020,
+        "lgu": "Bacoor",
+        "purpose": "Reclamation and Mixed-use Urban Development",
+        "description": "BACOOR CITY INNER ISLAND RECLAMATION",
+        "raw_status": "Application",
+        "status_date": "2020-06-21"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_SL_039",
+        "name": "Bacoor Reclamation and Development Project",
+        "status": "Planned",
+        "area_ha": 323,
+        "agency": "Bacoor City LGU",
+        "year": 2020,
+        "lgu": "Bacoor",
+        "purpose": "Reclamation and Mixed-use Urban Development",
+        "description": "BACOOR CITY INNER ISLAND RECLAMATION",
+        "raw_status": "Application",
+        "status_date": "2020-06-22"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_SL_040",
+        "name": "Bacoor Reclamation and Development Project",
+        "status": "Planned",
+        "area_ha": 324,
+        "agency": "Bacoor City LGU",
+        "year": 2020,
+        "lgu": "Bacoor",
+        "purpose": "Reclamation and Mixed-use Urban Development",
+        "description": "BACOOR CITY OUTER ISLAND RECLAMATION",
+        "raw_status": "Application",
+        "status_date": "2020-06-23"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "6",
+        "name": "BATANGAS PORT RECLAMATION PROJECT",
+        "status": "Planned",
+        "area_ha": null,
+        "agency": "",
+        "year": null,
+        "lgu": "",
+        "purpose": "",
+        "description": "BATANGAS PORT RECLAMATION PROJECT",
+        "raw_status": "",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_024",
+        "name": "Horizon Manila Reclamation Project",
+        "status": "Ongoing",
+        "area_ha": 419,
+        "agency": "Horizon Manila / Manila LGU / Jbros Construction Corporation",
+        "year": null,
+        "lgu": "Manila",
+        "purpose": "Reclamation and mixed-use island development",
+        "description": "MANILA HORIZON RECLAMATION",
+        "raw_status": "Notice to proceed",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_025",
+        "name": "MCCRRP South Parcel / Manila Solar City",
+        "status": "Ongoing",
+        "area_ha": 148,
+        "agency": "Manila LGU / Manila Goldcoast Development Corporation / Tieng Family",
+        "year": null,
+        "lgu": "Manila",
+        "purpose": "Coastal road and reclamation",
+        "description": "MANILA SOLAR CITY PROJECT",
+        "raw_status": "Detailed engineering stage",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_023",
+        "name": "Manila Waterfront City",
+        "status": "Ongoing",
+        "area_ha": 318,
+        "agency": "Manila LGU / Waterfront Manila Premier Development Corporation",
+        "year": null,
+        "lgu": "Manila",
+        "purpose": "Reclamation and mixed-use waterfront development",
+        "description": "MANILA WATERFRONT CITY RECLAMATION",
+        "raw_status": "Approved",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_031",
+        "name": "Navotas City Coastal Bay Reclamation Project (Phase 2)",
+        "status": "Ongoing",
+        "area_ha": 73,
+        "agency": "Navotas LGU / Argonbay Construction Company, Inc.",
+        "year": null,
+        "lgu": "Navotas",
+        "purpose": "Coastal Reclamation and Development",
+        "description": "NAVOTAS CITY COASTAL BAY RECLAMATION",
+        "raw_status": "Implentation",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "18",
+        "name": "NAVOTAS COASTAL BAY PROJECT",
+        "status": "Planned",
+        "area_ha": null,
+        "agency": "",
+        "year": null,
+        "lgu": "",
+        "purpose": "",
+        "description": "NAVOTAS COASTAL BAY PROJECT",
+        "raw_status": "",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "19",
+        "name": "NAVOTAS SANITARY LANDFILL",
+        "status": "Planned",
+        "area_ha": null,
+        "agency": "",
+        "year": null,
+        "lgu": "",
+        "purpose": "",
+        "description": "NAVOTAS SANITARY LANDFILL",
+        "raw_status": "",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "20",
+        "name": "NEW MANILA INTERNATIONAL AIRPORT",
+        "status": "Planned",
+        "area_ha": null,
+        "agency": "",
+        "year": null,
+        "lgu": "",
+        "purpose": "",
+        "description": "NEW MANILA INTERNATIONAL AIRPORT",
+        "raw_status": "",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "21",
+        "name": "PARANAQUE COASTAL BAY PROJECT",
+        "status": "Planned",
+        "area_ha": null,
+        "agency": "",
+        "year": null,
+        "lgu": "",
+        "purpose": "",
+        "description": "PARANAQUE COASTAL BAY PROJECT",
+        "raw_status": "",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_027",
+        "name": "Pasay 360-Hectare Reclamation Project",
+        "status": "Ongoing",
+        "area_ha": 360,
+        "agency": "Pasay LGU / SM Prime Holdings, Inc.",
+        "year": null,
+        "lgu": "Pasay, Metro Manila",
+        "purpose": "Reclamation and central business district development",
+        "description": "PASAY 360-RECLAMATION PROJECT",
+        "raw_status": "Detailed engineering stage",
+        "status_date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "MB_NCR_029",
+        "name": "Pasay Harbour City Project",
+        "status": "Ongoing",
+        "area_ha": 265,
+        "agency": "Pasay LGU / Udenna Development Corporation / Ulticon Builders / China Harbour Engineering Corporation",
+        "year": null,
+        "lgu": "Pasay, Metro Manila",
+        "purpose": "Reclamation and island development",
+        "description": "PASAY HARBOR CITY RECLAMATION PROJECT",
+        "raw_status": "Notice to proceed",
+        "status_date": ""
+      },
+      "geometry": null
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects list loads `Official-GeoPortal.geojson` and normalizes project statuses and reported areas. The supplied GeoJSON contains no feature boundaries, so records are listed but are not drawn on the map.
+> **Status:** The Projects list loads `data/reclamation-projects.geojson`, based on the template schema, and normalizes project statuses and reported areas. The supplied GeoJSON contains no feature boundaries, so records are listed but are not drawn on the map.
 
 ## What you can do on the map
 
@@ -25,8 +25,9 @@ Baybay-Geoportal-Map/
 ├── style.css           Site styling and responsive layouts
 ├── map.js              Map, filters, project list, statistics and tab switching
 ├── images_pangisda/    Advocacy photographs
+├── Official-GeoPortal.geojson  Source GeoJSON
 ├── data/
-│   └── reclamation-projects.template.geojson  Empty template for the official dataset
+│   └── reclamation-projects.geojson  Normalized official project data
 └── README.md           This file
 ```
 
@@ -41,7 +42,7 @@ cd Baybay-Geoportal-Map
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The app loads `Official-GeoPortal.geojson` from the project root.
+Then open <http://localhost:8000>. The app loads `data/reclamation-projects.geojson`.
 
 ## Publish it (Vercel)
 
@@ -58,7 +59,7 @@ Every later push to the main branch redeploys automatically. GitHub Pages or any
 
 ## Updating the data
 
-The map reads `Official-GeoPortal.geojson` from the project root. The repository also includes `data/reclamation-projects.template.geojson` as a format reference for future verified project records and boundaries.
+The source copy is retained as `Official-GeoPortal.geojson`. The map reads the normalized runtime copy at `data/reclamation-projects.geojson`; keep the normalized file aligned with the source when project records are updated.
 
 A single GeoJSON file is sufficient for dozens of read-only projects; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
 

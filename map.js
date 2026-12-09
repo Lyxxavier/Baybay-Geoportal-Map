@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "Official-GeoPortal.geojson";
+  var DATA_URL = "data/reclamation-projects.geojson";
   var MAX_VISIBLE_PROJECTS = 6;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
@@ -235,13 +235,14 @@
         rawStatus.indexOf("approved") !== -1 || rawStatus.indexOf("construction") !== -1 ||
         rawStatus.indexOf("ongoing") !== -1) status = "Ongoing";
 
-      var reportedArea = p.area_ha_mapped != null ? p.area_ha_mapped : p.area_ha_reported;
+      var reportedArea = p.area_ha != null ? p.area_ha :
+        (p.area_ha_mapped != null ? p.area_ha_mapped : p.area_ha_reported);
       var areaMatch = String(reportedArea == null ? "" : reportedArea).match(/[0-9]+(?:\.[0-9]+)?/);
       var yearMatch = String(p.status_date || "").match(/[0-9]{4}/);
 
-      p.project_id = p.id || p.fid || null;
+      p.project_id = p.project_id || p.id || p.fid || null;
       p.name = p.name || p.description || "Unnamed project";
-      p.raw_status = p.status || "";
+      p.raw_status = p.raw_status || p.status || "";
       p.status = status;
       p.area_ha = areaMatch ? Number(areaMatch[0]) : null;
       p.agency = p.proponents || p.lgu || p.agency || "";
@@ -279,14 +280,10 @@
     }
 
     var hasPlaceholders = features.some(function (f) { return f.properties && f.properties.is_placeholder; });
-    var hasUnmappedRecords = features.some(function (f) { return !f.geometry; });
     if (isFallback) {
       noteEl.hidden = true;
     } else if (hasPlaceholders) {
       noteEl.textContent = "Illustrative placeholders shown; PRA boundaries are unavailable.";
-      noteEl.hidden = false;
-    } else if (hasUnmappedRecords) {
-      noteEl.textContent = "Some project records have no verified boundaries and are not drawn.";
       noteEl.hidden = false;
     } else {
       noteEl.hidden = true;
