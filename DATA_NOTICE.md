@@ -12,7 +12,8 @@ The repository does not contain a verified official PRA boundary layer or a comp
 | Collection name | `Baybay-GeoPortal` |
 | Feature count | 26 source records |
 | Geometry | No polygons or map coordinates |
-| Agency / provider | To be verified and documented before public reuse || Dataset licence / terms | Not supplied or verified |
+| Agency / provider | To be verified and documented before public reuse |
+| Dataset licence / terms | Not supplied or verified |
 
 Do not present this data as independently verified PRA information until the agency source, retrieval date, coverage, and reuse terms are confirmed.
 
