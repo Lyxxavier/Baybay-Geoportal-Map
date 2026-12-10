@@ -2,7 +2,7 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects and Findings views load Metro Manila inventory metadata from `data/Official-GeoPortal.geojson` and unique shapefile-derived boundaries from `data/SHAPEFILESON.geojson`. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
+> **Status:** The Projects and Findings views load supplied inventory metadata from `data/Official-GeoPortal.geojson` and unique shapefile-derived boundaries from `data/SHAPEFILESON.geojson`, excluding Batangas. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
 
 ## Project purpose
 
@@ -86,7 +86,7 @@ The application loads two read-only GeoJSON files:
 - `data/Official-GeoPortal.geojson` supplies project metadata such as names, LGUs, proponents, purposes, statuses, dates, and reported areas.
 - `data/SHAPEFILESON.geojson` supplies polygon and multipolygon boundaries.
 
-The loader matches a shape feature to an inventory record by its `fid` value and attaches the geometry to the corresponding project. It excludes Batangas records, keeps the remaining 25 source records, groups them into 12 unique projects, combines island polygons, and paginates five projects at a time.
+The loader matches a shape feature to an inventory record by its `fid` value and attaches the geometry to the corresponding project. It sums distinct `area_ha_reported` values within each unique project, so repeated island records do not add the same area twice. It excludes Batangas records, keeps the remaining 25 source records, groups them into 12 unique projects, combines island polygons, and paginates five projects at a time.
 
 A database is unnecessary for this static read-only inventory unless the data requires multi-user editing, frequent updates, access control, or change history.
 
@@ -160,6 +160,7 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 The final implementation has been checked for:
 
 - 25 scoped source records grouped into 12 unique projects.
+- 3293.0 ha from summed distinct reported-area values, including Planned projects.
 - 12 combined project boundary features; only Batangas excluded.
 - Five-project pagination across two pages.
 - Planned, Ongoing, and Completed filtering.

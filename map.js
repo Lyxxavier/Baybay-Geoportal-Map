@@ -389,8 +389,14 @@
       if (!projectGroups[identity]) {
         projectGroups[identity] = f;
         f._shapeFids = [];
+        f._areaValues = {};
       }
       if (p.fid != null) projectGroups[identity]._shapeFids.push(p.fid);
+
+      var reportedArea = p.area_ha != null ? p.area_ha :
+        (p.area_ha_mapped != null ? p.area_ha_mapped : p.area_ha_reported);
+      var areaMatch = String(reportedArea == null ? "" : reportedArea).match(/[0-9]+(?:\.[0-9]+)?/);
+      if (areaMatch) projectGroups[identity]._areaValues[areaMatch[0]] = Number(areaMatch[0]);
     });
 
     features = Object.keys(projectGroups).map(function (identity) {
@@ -405,16 +411,15 @@
         rawStatus.indexOf("approved") !== -1 || rawStatus.indexOf("construction") !== -1 ||
         rawStatus.indexOf("ongoing") !== -1) status = "Ongoing";
 
-      var reportedArea = p.area_ha != null ? p.area_ha :
-        (p.area_ha_mapped != null ? p.area_ha_mapped : p.area_ha_reported);
-      var areaMatch = String(reportedArea == null ? "" : reportedArea).match(/[0-9]+(?:\.[0-9]+)?/);
       var yearMatch = String(p.status_date || "").match(/[0-9]{4}/);
 
       p.project_id = p.project_id || p.id || p.fid || null;
       p.name = p.name || p.description || "Unnamed project";
       p.raw_status = p.raw_status || p.status || "";
       p.status = status;
-      p.area_ha = areaMatch ? Number(areaMatch[0]) : null;
+      p.area_ha = Object.keys(f._areaValues).reduce(function (sum, area) {
+        return sum + Number(area);
+      }, 0) || null;
       p.agency = p.proponents || p.lgu || p.agency || "";
       p.lgu = p.lgu || "";
       p.purpose = p.purpose || "";
@@ -557,11 +562,11 @@
   applyTranslations();
 
   Promise.all([
-    fetch("data/Official-GeoPortal.geojson?v=20261210ag").then(function (response) {
+    fetch("data/Official-GeoPortal.geojson?v=20261210ah").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     }),
-    fetch("data/SHAPEFILESON.geojson?v=20261210ag").then(function (response) {
+    fetch("data/SHAPEFILESON.geojson?v=20261210ah").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })

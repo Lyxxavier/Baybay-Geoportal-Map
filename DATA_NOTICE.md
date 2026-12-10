@@ -13,6 +13,7 @@ The repository does not contain a verified official PRA boundary layer or a comp
 | Collection name | `Baybay-GeoPortal` |
 | Scoped source records | 25 records excluding Batangas |
 | Unique projects | 12 grouped projects |
+| Reported area | 3293.0 ha, from distinct source values summed once per project |
 | Geometry | 12 combined shapefile-derived project boundaries matched by fid |
 | Agency / provider | To be verified and documented before public reuse |
 | Dataset licence / terms | Not supplied or verified |
