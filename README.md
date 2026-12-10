@@ -4,6 +4,24 @@ An interactive web map showing coastal reclamation projects around Manila Bay. A
 
 > **Status:** The Projects and Findings views load inventory metadata from `data/Official-GeoPortal.geojson` and 26 shapefile-derived boundaries from `data/SHAPEFILESON.geojson`. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
 
+## Project purpose
+
+Baybay Geoportal presents Manila Bay reclamation information in a public-facing, map-based interface. It combines project inventory metadata with shapefile-derived boundaries so that users can browse, search, filter, and inspect reclamation records without requiring an account or database.
+
+The portal is designed for three audiences: affected coastal communities, students and researchers, and advocates who need to understand the scale and status of reclamation proposals in accessible terms.
+
+## Key features
+
+- Three-tab interface: Projects, Findings, and Advocacy.
+- Interactive Leaflet map with 26 project boundary features.
+- Project pagination with five records per page and Previous/Next controls.
+- Search and Planned/Ongoing/Completed status filters.
+- Dynamic project, reported-area, and mapped-boundary statistics.
+- English and Filipino labels with browser-persisted language preference.
+- Desktop and 390px mobile layouts with a compact single-row phone header.
+- Manila Bay coastal, ecology, livelihood, population, and environmental-risk findings.
+- Advocacy photographs and supplied source links.
+
 ## What you can do on the map
 
 - Review the supplied official GeoJSON project records; verify source coverage and geometry before treating the inventory as complete.
@@ -46,7 +64,7 @@ cd Baybay-Geoportal-Map
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The app loads `data/Official-GeoPortal.geojson`.
+Then open <http://localhost:8000>. The app loads `data/Official-GeoPortal.geojson` for inventory metadata and `data/SHAPEFILESON.geojson` for mapped boundaries.
 
 ## Publish it (Vercel)
 
@@ -61,11 +79,22 @@ Or from the command line: `npx vercel` inside the project folder, then `npx verc
 
 Every later push to the main branch redeploys automatically. GitHub Pages or any ordinary web server will also work, because the site is only static files.
 
+## Data architecture
+
+The application loads two read-only GeoJSON files:
+
+- `data/Official-GeoPortal.geojson` supplies project metadata such as names, LGUs, proponents, purposes, statuses, dates, and reported areas.
+- `data/SHAPEFILESON.geojson` supplies polygon and multipolygon boundaries.
+
+The loader matches a shape feature to an inventory record by its `fid` value and attaches the geometry to the corresponding project. It also keeps all 26 source records, paginates five at a time, and does not remove records with missing names or duplicate IDs.
+
+A database is unnecessary for this static read-only inventory unless the data requires multi-user editing, frequent updates, access control, or change history.
+
 ## Updating the data
 
-The map reads `data/Official-GeoPortal.geojson`. Replace this file when the official source is updated.
+Replace `data/Official-GeoPortal.geojson` or `data/SHAPEFILESON.geojson` when verified source data is updated. Keep `fid` values consistent between the two files so each project retains the correct boundary.
 
-A single JavaScript data file is sufficient for these read-only project records; a database is unnecessary unless the data needs multi-user editing, frequent updates, access control, or change history. The search and status filters work across the full feature collection.
+For inventory-only updates, the `status`, `area_ha_reported`, `name`, `lgu`, `proponents`, `purpose`, and `description` fields provide the primary project information. For geometry updates, preserve valid WGS 84 polygon or multipolygon coordinates.
 
 ### Required format
 
@@ -121,8 +150,24 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 ### Check before publishing
 
-- Paste the file into <https://geojson.io> to confirm it displays in the right place.
-- Confirm every `status` value is spelled and capitalised exactly as in the table. A project with any other value will not appear on the map.
+- Confirm inventory and shape files contain matching `fid` values.
+- Paste the shape file into <https://geojson.io> to confirm it displays in the correct location.
+- Confirm every `status` value is one of `Planned`, `Ongoing`, or `Completed`.
+- Verify reported areas are identified as inventory figures, not independently surveyed reclaimed areas.
+
+## Defense validation summary
+
+The final implementation has been checked for:
+
+- 26 official source features and 26 matching shapefile-derived boundaries.
+- Five-project pagination across six pages.
+- Planned, Ongoing, and Completed filtering.
+- English and Filipino translation behavior.
+- Desktop and 390px mobile layouts.
+- No horizontal overflow in Projects, Findings, or Advocacy at 390px.
+- JavaScript syntax and HTML/CSS editor diagnostics.
+
+The GeoJSON, Findings, and advocacy figures should still be reviewed and dated before public or academic publication. This README documents the software and data integration, while [`DATA_NOTICE.md`](./DATA_NOTICE.md) records the current source and geometry caveats.
 
 ## Data source and licensing
 
