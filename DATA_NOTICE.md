@@ -9,8 +9,8 @@ The repository does not contain a verified official PRA boundary layer or a comp
 | Item | Current information |
 |---|---|
 | Data file | `data/Official-GeoPortal.geojson` |
-| Feature count | 26 source records |
-| Geometry | No polygons or map coordinates |
+| Collection name | `Baybay-GeoPortal` |
+| Feature count | 26 source records || Geometry | No polygons or map coordinates |
 | Agency / provider | To be verified and documented before public reuse |
 | Dataset licence / terms | Not supplied or verified |
 

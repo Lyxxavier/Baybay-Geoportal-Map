@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261210p">
+  <link rel="stylesheet" href="style.css?v=20261210ab">
 </head>
 <body>
   <a class="skip" href="#map" data-i18n="skip">Skip to map</a>
@@ -19,6 +19,7 @@
     <a class="brand" href="#top">Baybay Geoportal</a>
     <nav aria-label="Main" class="tab-nav" role="tablist">
       <button class="tab-button active" type="button" id="tab-projects" role="tab" aria-selected="true" aria-controls="projects" data-tab="projects" data-i18n="tabs.projects">Projects</button>
+      <button class="tab-button" type="button" id="tab-findings" role="tab" aria-selected="false" aria-controls="findings" data-tab="findings" tabindex="-1" data-i18n="tabs.findings">Findings</button>
       <button class="tab-button" type="button" id="tab-advocacy" role="tab" aria-selected="false" aria-controls="advocacy" data-tab="advocacy" tabindex="-1" data-i18n="tabs.advocacy">Advocacy</button>
       <button class="language-toggle" type="button" id="language-toggle" aria-pressed="false" aria-label="Switch to Filipino" data-i18n-aria="languageSwitch">
         <span aria-hidden="true">EN</span>
@@ -75,6 +76,107 @@
         <div id="map" role="application" aria-label="Map of reclamation project records around Manila Bay"></div>
         <p class="data-note" id="data-note" hidden></p>
       </div>
+      </div>
+    </section>
+
+    <section class="tab-panel findings-panel" id="findings" role="tabpanel" aria-labelledby="tab-findings" tabindex="0" aria-label="Findings">
+      <div class="content-shell">
+        <div class="section-intro">
+          <p class="eyebrow" data-i18n="findings.eyebrow">Manila Bay inventory</p>
+          <h2 data-i18n="findings.title">Findings from the supplied data</h2>
+          <p data-i18n="findings.intro">A direct summary of the project records currently loaded from the GeoJSON source.</p>
+        </div>
+
+        <div class="finding-summary" aria-live="polite">
+          <article class="finding-card">
+            <span data-i18n="findings.rawRecords">Source records</span>
+            <strong id="finding-raw-count">–</strong>
+          </article>
+          <article class="finding-card">
+            <span data-i18n="findings.projects">Normalized projects</span>
+            <strong id="finding-project-count">–</strong>
+          </article>
+          <article class="finding-card">
+            <span data-i18n="findings.area">Reported area</span>
+            <strong id="finding-area">–</strong>
+          </article>
+          <article class="finding-card">
+            <span data-i18n="findings.boundaries">Mapped boundaries</span>
+            <strong id="finding-mapped-count">–</strong>
+          </article>
+        </div>
+
+        <div class="findings-grid">
+          <article class="finding-section">
+            <h3 data-i18n="findings.statusTitle">Records by status</h3>
+            <div id="finding-statuses" class="finding-breakdown"></div>
+          </article>
+          <article class="finding-section">
+            <h3 data-i18n="findings.locationTitle">LGUs represented</h3>
+            <div id="finding-lgus" class="finding-breakdown"></div>
+          </article>
+        </div>
+
+        <aside class="findings-limitations">
+          <h3 data-i18n="findings.limitTitle">Data limitation</h3>
+          <p data-i18n="findings.limitText">The source contains no mapped polygon geometry. Reported areas are inventory figures and are not verified reclaimed-area measurements or surveyed boundaries.</p>
+        </aside>
+
+        <section class="bay-findings" aria-labelledby="coastal-findings-title">
+          <div class="bay-section-heading">
+            <p class="eyebrow" data-i18n="findings.coastal.eyebrow">Katangian at kalagayan</p>
+            <h3 id="coastal-findings-title" data-i18n="findings.coastal.title">Manila Bay Coastal Area</h3>
+          </div>
+          <div class="bay-metric-grid">
+            <article class="bay-metric"><strong>1,994 km²</strong><span data-i18n="findings.coastal.water">Katubigan</span><p data-i18n="findings.coastal.waterNote">Humigit-kumulang tatlong Metro Manila ang lawak ng look kapag pinagsama-sama.</p></article>
+            <article class="bay-metric"><strong>190 km</strong><span data-i18n="findings.coastal.shore">Baybayin</span><p data-i18n="findings.coastal.shoreNote">Halos katumbas ng tuwirang distansiya mula Maynila hanggang Baguio.</p></article>
+            <article class="bay-metric"><strong>17,000 km²</strong><span data-i18n="findings.coastal.watershed">Watershed</span><p data-i18n="findings.coastal.watershedNote">Humigit-kumulang 8.5 ulit na mas malawak kaysa sa look.</p></article>
+            <article class="bay-metric"><strong>9 na probinsya · 21 lungsod · 178 bayan</strong><span data-i18n="findings.coastal.governance">Saklaw ng pamahalaan</span><p data-i18n="findings.coastal.governanceNote">198 lokal na pamahalaan ang dapat magtulungan sa pangangalaga.</p></article>
+            <article class="bay-metric"><strong>17</strong><span data-i18n="findings.coastal.rivers">Pangunahing sistema ng ilog</span><p data-i18n="findings.coastal.riversNote">Nagdadala ng tubig, sediment, sustansiya, at pollutant patungo sa look.</p></article>
+            <article class="bay-metric"><strong>38,760 ha</strong><span data-i18n="findings.coastal.aquaculture">Palaisdaan noong 1995</span><p data-i18n="findings.coastal.aquacultureNote">Tinatayang lawak ng aquaculture at mariculture areas.</p></article>
+          </div>
+          <div class="bay-note-grid">
+            <article><h4 data-i18n="findings.ecology.title">Ekolohiya at likas na yaman</h4><p data-i18n="findings.ecology.text">Mahahalagang tirahan at pangitlugan ang bakawan, latian, tidal flats, palaisdaan, yamang-dagat, at mga lugar ng migratoryong ibon. Tinatayang 167 uri ng isda at 51 uri ng coral ang nakatala noong 2025.</p></article>
+            <article><h4 data-i18n="findings.ecology.lifeTitle">Buhay pa ang Manila Bay</h4><p data-i18n="findings.ecology.lifeText">17 ilog ang konektado sa look. Karamihan ng tubig at pollutant mula sa watershed ay bumubuhos patungo sa Manila Bay.</p></article>
+          </div>
+        </section>
+
+        <section class="bay-findings" aria-labelledby="livelihood-findings-title">
+          <div class="bay-section-heading">
+            <p class="eyebrow" data-i18n="findings.livelihood.eyebrow">Kabuhayan</p>
+            <h3 id="livelihood-findings-title" data-i18n="findings.livelihood.title">Produksyon at halagang pang-ekonomiya</h3>
+          </div>
+          <div class="bay-metric-grid bay-metric-grid-4">
+            <article class="bay-metric"><strong>345,738 MT</strong><span data-i18n="findings.livelihood.catch">Taunang huli</span></article>
+            <article class="bay-metric"><strong>8.8 milyon</strong><span data-i18n="findings.livelihood.people">Tinatayang taunang konsumo</span></article>
+            <article class="bay-metric"><strong>₱8.3 bilyon</strong><span data-i18n="findings.livelihood.value">Tantiyang halaga bawat taon</span></article>
+            <article class="bay-metric"><strong>95,903 pamilya</strong><span data-i18n="findings.livelihood.fisherfolk">Pamilyang mangingisda</span></article>
+          </div>
+          <div class="share-grid" aria-label="Estimated livelihood shares">
+            <div><strong>59%</strong><span data-i18n="findings.share.aquaculture">Akwakultura at marikultura</span></div>
+            <div><strong>23%</strong><span data-i18n="findings.share.tourism">Turismo</span></div>
+            <div><strong>10%</strong><span data-i18n="findings.share.ports">Mga pantalan at daungan</span></div>
+            <div><strong>8%</strong><span data-i18n="findings.share.offshore">Pangisdaan sa malayong katubigan</span></div>
+          </div>
+          <aside class="bay-warning"><strong data-i18n="findings.livelihood.threat">Banta sa kabuhayan</strong><p data-i18n="findings.livelihood.threatText">21 panukala at kasalukuyang reclamation ang nagbabanta sa kabuhayan ng mga mangingisda at maaaring bawasan ang pangisdaan at bakawan.</p></aside>
+        </section>
+
+        <section class="bay-findings" aria-labelledby="people-findings-title">
+          <div class="bay-section-heading">
+            <p class="eyebrow" data-i18n="findings.people.eyebrow">Mamamayan</p>
+            <h3 id="people-findings-title" data-i18n="findings.people.title">Populasyon at panganib</h3>
+          </div>
+          <div class="bay-metric-grid bay-metric-grid-4">
+            <article class="bay-metric"><strong>23 milyong Pilipino</strong><span data-i18n="findings.people.reliant">Umaasa sa look</span><p data-i18n="findings.people.reliantNote">Para sa pagkain, trabaho, at libangan.</p></article>
+            <article class="bay-metric"><strong>14 milyong tao</strong><span data-i18n="findings.people.coastal">36.4% ng Luzon</span><p data-i18n="findings.people.coastalNote">Sa mga coastal area ng Manila Bay.</p></article>
+            <article class="bay-metric"><strong>24.5 milyong tao</strong><span data-i18n="findings.people.noncoastal">63.6% ng Luzon</span><p data-i18n="findings.people.noncoastalNote">Di-kostang populasyon na konektado sa sistemang tabang at dagat.</p></article>
+            <article class="bay-metric"><strong>17,300 CFU/100 mL</strong><span data-i18n="findings.people.ecoli">Karaniwang E. coli noong Setyembre 2026</span><p data-i18n="findings.people.ecoliNote">Sa limang lugar sa dalampasigan ayon sa pag-aaral na binanggit.</p></article>
+          </div>
+          <div class="bay-note-grid">
+            <article><h4 data-i18n="findings.people.locationTitle">Kalagayan ng lokasyon</h4><p data-i18n="findings.people.locationText">Ang Bataan, Pampanga, Bulacan, Metro Manila, at Cavite ang may baybayin sa look. Napapaligiran ito ng urbanisadong komunidad.</p></article>
+            <article><h4 data-i18n="findings.people.riskTitle">Panganib sa kapaligiran at pangan</h4><p data-i18n="findings.people.riskText">Ang bakawan ay nagsisilbing panangga sa bagyo at pagguho ng baybayin. Pinatataas ng dredging at reclamation ang panganib ng red tide at maaaring makasira sa pangan at kabuhayan.</p></article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -163,6 +265,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="map.js?v=20261210s"></script>
+  <script src="map.js?v=20261210u"></script>
 </body>
 </html>

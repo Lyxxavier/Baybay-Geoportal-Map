@@ -1,6 +1,8 @@
 {
   "type": "FeatureCollection",
-  "name": "TestingGeoPortal",
+  "name": "Baybay-GeoPortal",
+  "title": "Manila Bay Reclamation Project Records",
+  "description": "Supplied project inventory for the Baybay Geoportal. Features may lack geometry; reported areas are not verified surveyed boundaries.",
   "features": [
     {
       "type": "Feature",

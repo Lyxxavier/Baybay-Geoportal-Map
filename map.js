@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var MAX_VISIBLE_PROJECTS = 6;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
 
@@ -23,6 +22,7 @@
 
   var layerGroup = L.layerGroup().addTo(map);
   var features = [];
+  var sourceFeatureCount = 0;
   var layersById = {};
   var activeStatuses = { Planned: true, Ongoing: true, Completed: true };
 
@@ -41,6 +41,7 @@
   var translations = {
     fil: {
       "tabs.projects": "Mga Proyekto",
+      "tabs.findings": "Mga Natuklasan",
       "tabs.advocacy": "Adbokasiya",
       "skip": "Lumaktaw sa mapa",
       "languageLabel": "Ingles",
@@ -105,7 +106,64 @@
       "projects.searchHint": "— maghanap upang makita ang iba.",
       "projects.noSearchHint": ".",
       "projects.notProvided": "Hindi ibinigay",
-      "languageSwitchEnglish": "Lumipat sa Ingles"
+      "languageSwitchEnglish": "Lumipat sa Ingles",
+      "findings.eyebrow": "Imbentaryo ng Manila Bay",
+      "findings.title": "Mga natuklasan mula sa ibinigay na datos",
+      "findings.intro": "Direktang buod ng mga tala ng proyekto na kasalukuyang naka-load mula sa GeoJSON source.",
+      "findings.rawRecords": "Mga source record",
+      "findings.projects": "Mga normalized na proyekto",
+      "findings.area": "Iniulat na lawak",
+      "findings.boundaries": "Mga hangganang mapa",
+      "findings.statusTitle": "Mga record ayon sa kalagayan",
+      "findings.locationTitle": "Mga LGU na nakatala",
+      "findings.limitTitle": "Limitasyon ng datos",
+      "findings.limitText": "Walang polygon geometry ang source. Ang mga iniulat na lawak ay tala ng imbentaryo at hindi beripikadong sukat ng reklamado o nakasurvey na hangganan.",
+      "findings.hectares": "ha",
+      "findings.none": "Wala",
+      "findings.coastal.eyebrow": "Katangian at kalagayan",
+      "findings.coastal.title": "Manila Bay Coastal Area",
+      "findings.coastal.water": "Katubigan",
+      "findings.coastal.waterNote": "Humigit-kumulang tatlong Metro Manila ang lawak ng look kapag pinagsama-sama.",
+      "findings.coastal.shore": "Baybayin",
+      "findings.coastal.shoreNote": "Halos katumbas ng tuwirang distansiya mula Maynila hanggang Baguio.",
+      "findings.coastal.watershed": "Watershed",
+      "findings.coastal.watershedNote": "Humigit-kumulang 8.5 ulit na mas malawak kaysa sa look.",
+      "findings.coastal.governance": "Saklaw ng pamahalaan",
+      "findings.coastal.governanceNote": "198 lokal na pamahalaan ang dapat magtulungan sa pangangalaga.",
+      "findings.coastal.rivers": "Pangunahing sistema ng ilog",
+      "findings.coastal.riversNote": "Nagdadala ng tubig, sediment, sustansiya, at pollutant patungo sa look.",
+      "findings.coastal.aquaculture": "Palaisdaan noong 1995",
+      "findings.coastal.aquacultureNote": "Tinatayang lawak ng aquaculture at mariculture areas.",
+      "findings.ecology.title": "Ekolohiya at likas na yaman",
+      "findings.ecology.text": "Mahahalagang tirahan at pangitlugan ang bakawan, latian, tidal flats, palaisdaan, yamang-dagat, at mga lugar ng migratoryong ibon. Tinatayang 167 uri ng isda at 51 uri ng coral ang nakatala noong 2025.",
+      "findings.ecology.lifeTitle": "Buhay pa ang Manila Bay",
+      "findings.ecology.lifeText": "17 ilog ang konektado sa look. Karamihan ng tubig at pollutant mula sa watershed ay bumubuhos patungo sa Manila Bay.",
+      "findings.livelihood.eyebrow": "Kabuhayan",
+      "findings.livelihood.title": "Produksyon at halagang pang-ekonomiya",
+      "findings.livelihood.catch": "Taunang huli",
+      "findings.livelihood.people": "Tinatayang taunang konsumo",
+      "findings.livelihood.value": "Tantiyang halaga bawat taon",
+      "findings.livelihood.fisherfolk": "Pamilyang mangingisda",
+      "findings.share.aquaculture": "Akwakultura at marikultura",
+      "findings.share.tourism": "Turismo",
+      "findings.share.ports": "Mga pantalan at daungan",
+      "findings.share.offshore": "Pangisdaan sa malayong katubigan",
+      "findings.livelihood.threat": "Banta sa kabuhayan",
+      "findings.livelihood.threatText": "21 panukala at kasalukuyang reclamation ang nagbabanta sa kabuhayan ng mga mangingisda at maaaring bawasan ang pangisdaan at bakawan.",
+      "findings.people.eyebrow": "Mamamayan",
+      "findings.people.title": "Populasyon at panganib",
+      "findings.people.reliant": "Umaasa sa look",
+      "findings.people.reliantNote": "Para sa pagkain, trabaho, at libangan.",
+      "findings.people.coastal": "36.4% ng Luzon",
+      "findings.people.coastalNote": "Sa mga coastal area ng Manila Bay.",
+      "findings.people.noncoastal": "63.6% ng Luzon",
+      "findings.people.noncoastalNote": "Hindi-kostang populasyon na konektado sa sistemang tabang at dagat.",
+      "findings.people.ecoli": "Karaniwang E. coli noong Setyembre 2026",
+      "findings.people.ecoliNote": "Sa limang lugar sa dalampasigan ayon sa pag-aaral na binanggit.",
+      "findings.people.locationTitle": "Kalagayan ng lokasyon",
+      "findings.people.locationText": "Ang Bataan, Pampanga, Bulacan, Metro Manila, at Cavite ang may baybayin sa look. Napapaligiran ito ng urbanisadong komunidad.",
+      "findings.people.riskTitle": "Panganib sa kapaligiran at pangan",
+      "findings.people.riskText": "Ang bakawan ay nagsisilbing panangga sa bagyo at pagguho ng baybayin. Pinatataas ng dredging at reclamation ang panganib ng red tide at maaaring makasira sa pagkain at kabuhayan."
     }
   };
 
@@ -183,7 +241,7 @@
 
   function render() {
     var matches = visible();
-    var listed = matches.slice(0, MAX_VISIBLE_PROJECTS);
+    var listed = matches;
     layerGroup.clearLayers();
     listEl.innerHTML = "";
 
@@ -231,9 +289,40 @@
     emptyEl.hidden = matches.length > 0;
     resultSummaryEl.textContent = (currentLanguage === "fil" ? "Ipinapakita ang " : "Showing ") + listed.length +
       (currentLanguage === "fil" ? " ng " : " of ") + matches.length +
-      (currentLanguage === "fil" ? " tumutugmang proyekto" : " matching projects") +
-      (matches.length > MAX_VISIBLE_PROJECTS ? (currentLanguage === "fil" ? " — maghanap upang makita ang iba." : " — search to find others.") : ".");
+      (currentLanguage === "fil" ? " tumutugmang proyekto." : " matching projects.");
     updateStats(matches);
+    renderFindings();
+  }
+
+  function renderFindings() {
+    var statusCounts = { Planned: 0, Ongoing: 0, Completed: 0 };
+    var lguCounts = {};
+    var area = 0;
+
+    features.forEach(function (feature) {
+      var p = feature.properties || {};
+      if (statusCounts[p.status] !== undefined) statusCounts[p.status]++;
+      area += Number(p.area_ha) || 0;
+      var lgu = p.lgu || translate("projects.notProvided", "Not provided");
+      lguCounts[lgu] = (lguCounts[lgu] || 0) + 1;
+    });
+
+    document.getElementById("finding-raw-count").textContent = sourceFeatureCount;
+    document.getElementById("finding-project-count").textContent = features.length;
+    document.getElementById("finding-area").textContent = area.toFixed(1) + " " + translate("findings.hectares", "ha");
+    document.getElementById("finding-mapped-count").textContent = features.filter(function (feature) { return Boolean(feature.geometry); }).length;
+
+    var statusHtml = ["Planned", "Ongoing", "Completed"].map(function (status) {
+      return '<div class="finding-row"><span>' + esc(statusText(status)) + '</span><strong>' + statusCounts[status] + '</strong></div>';
+    }).join("");
+    document.getElementById("finding-statuses").innerHTML = statusHtml;
+
+    var lguRows = Object.keys(lguCounts).sort(function (a, b) {
+      return lguCounts[b] - lguCounts[a] || a.localeCompare(b);
+    }).map(function (lgu) {
+      return '<div class="finding-row"><span>' + esc(lgu) + '</span><strong>' + lguCounts[lgu] + '</strong></div>';
+    }).join("");
+    document.getElementById("finding-lgus").innerHTML = lguRows || '<div class="finding-row"><span>' + translate("findings.none", "None") + '</span><strong>0</strong></div>';
   }
 
   function focusProject(id, btn) {
@@ -256,15 +345,8 @@
   }
 
   function load(data) {
-    var seenIds = {};
-    features = (data.features || []).filter(function (f) {
-      var p = f.properties || {};
-      if (p.id) {
-        if (seenIds[p.id]) return false;
-        seenIds[p.id] = true;
-      }
-      return true;
-    }).map(function (f) {
+    sourceFeatureCount = (data.features || []).length;
+    features = (data.features || []).map(function (f) {
       var p = f.properties || {};
       var rawStatus = String(p.status || "").toLowerCase();
       var status = "Planned";
@@ -307,7 +389,7 @@
         layer.on("click", function () {
           var btns = listEl.querySelectorAll("button");
           var pos = visible().indexOf(f);
-          focusProject(f._id, pos < MAX_VISIBLE_PROJECTS ? btns[pos] : null);
+          focusProject(f._id, btns[pos] || null);
         });
         layersById[i] = layer;
       }
@@ -354,6 +436,7 @@
       panel.classList.toggle("active", active);
       panel.setAttribute("aria-hidden", active ? "false" : "true");
     });
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (target === "projects") window.setTimeout(function () { map.invalidateSize(); }, 0);
   }
 
@@ -384,7 +467,7 @@
 
   applyTranslations();
 
-  fetch("data/Official-GeoPortal.geojson")
+  fetch("data/Official-GeoPortal.geojson?v=20261210q")
     .then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
