@@ -175,6 +175,18 @@
     return currentLanguage === "fil" && translations.fil[key] ? translations.fil[key] : fallback;
   }
 
+  function normalizeLgu(lgu) {
+    var value = String(lgu || "").trim();
+    var normalized = value.toLowerCase().replace(/ñ/g, "n").replace(/\s+/g, " ");
+    if (/^bacoor(?:\s*,\s*cavite)?$/.test(normalized)) return "Bacoor, Cavite";
+    if (/^manila(?:\s*,\s*metro manila)?$/.test(normalized)) return "Manila, Metro Manila";
+    if (/^navotas(?:\s*,\s*metro manila)?$/.test(normalized)) return "Navotas, Metro Manila";
+    if (/^pasay(?:\s*,\s*metro manila)?$/.test(normalized)) return "Pasay, Metro Manila";
+    if (/^paranaque(?:\s*,\s*metro manila)?$/.test(normalized)) return "Parañaque, Metro Manila";
+    if (/^bulacan(?:\s*,\s*central luzon)?$/.test(normalized)) return "Bulacan, Central Luzon";
+    return value;
+  }
+
   function statusText(status) {
     if (currentLanguage !== "fil") return status;
     return translate("statuses." + status, status);
@@ -322,7 +334,7 @@
       var p = feature.properties || {};
       if (statusCounts[p.status] !== undefined) statusCounts[p.status]++;
       area += Number(p.area_ha) || 0;
-      var lgu = p.lgu || translate("projects.notProvided", "Not provided");
+      var lgu = normalizeLgu(p.lgu) || translate("projects.notProvided", "Not provided");
       lguCounts[lgu] = (lguCounts[lgu] || 0) + 1;
     });
 
@@ -421,7 +433,13 @@
         return sum + Number(area);
       }, 0) || null;
       p.agency = p.proponents || p.lgu || p.agency || "";
-      p.lgu = p.lgu || "";
+      p.lgu = normalizeLgu(p.lgu);
+      if (!p.lgu) {
+        var inferredText = [p.name, p.description, p.shape_layer].join(" ").toLowerCase();
+        if (inferredText.indexOf("navotas") !== -1) p.lgu = normalizeLgu("Navotas");
+        else if (inferredText.indexOf("bulacan") !== -1 || inferredText.indexOf("airport") !== -1) p.lgu = normalizeLgu("Bulacan");
+        else if (inferredText.indexOf("paranaque") !== -1) p.lgu = normalizeLgu("Paranaque");
+      }
       p.purpose = p.purpose || "";
       p.description = p.description || "";
       p.status_date = p.status_date || "";
@@ -562,11 +580,11 @@
   applyTranslations();
 
   Promise.all([
-    fetch("data/Official-GeoPortal.geojson?v=20261210ah").then(function (response) {
+    fetch("data/Official-GeoPortal.geojson?v=20261210al").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     }),
-    fetch("data/SHAPEFILESON.geojson?v=20261210ah").then(function (response) {
+    fetch("data/SHAPEFILESON.geojson?v=20261210al").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })
