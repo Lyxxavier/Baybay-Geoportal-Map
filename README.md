@@ -2,20 +2,23 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects list loads `data/Official-GeoPortal.geojson` directly and normalizes project statuses and reported areas. The supplied data contains no feature boundaries, so records are listed but are not drawn on the map.
+> **Status:** The Projects and Findings views load `data/Official-GeoPortal.geojson` directly. The supplied 26 source records normalize to project statuses and reported areas, but contain no feature boundaries, so records are listed but are not drawn on the map.
 
 ## What you can do on the map
 
 - Review the supplied official GeoJSON project records; verify source coverage and geometry before treating the inventory as complete.
 - Filter by **Planned**, **Ongoing**, or **Completed**; search by project name, status, or proponent.
-- The picker shows up to six matching projects at a time. Search across the full list to find projects beyond the first six; the map and totals reflect all matches.
-- See the total PRA-reported area and the number of records with mapped boundaries.
+- Browse all matching records in batches of five using **Previous** and **Next** controls. Search and status filters reset the list to page 1.
+- See source-record totals, normalized project counts, PRA-reported area, and the number of records with mapped boundaries.
+- Switch between English and Filipino labels with a language control that remembers the selection in the browser.
+- Review Manila Bay coastal geography, ecology, livelihoods, population, and environmental-risk findings.
 
 ## Site tabs
 
-- **Projects** contains the Manila Bay map and currently loaded project records.
+- **Projects** contains the Manila Bay map, searchable and filterable project records, and five-record pagination.
+- **Findings** summarizes project inventory data alongside Manila Bay coastal, ecological, livelihood, population, and environmental-risk information.
 - **Advocacy** presents Manila Bay para sa Tao advocacy information, photographs, and supplied reading/video links.
-- The project list can be searched by project name, status, or proponent. Status filters and Reset update the list and summary.
+- Status filters and Reset update the project list, pagination, and summary.
 
 ## Project structure
 
@@ -31,7 +34,7 @@ Baybay-Geoportal-Map/
 └── README.md           This file
 ```
 
-The site is plain HTML, CSS and JavaScript. It uses [Leaflet](https://leafletjs.com/) for the map and OpenStreetMap for the background tiles, both loaded from the internet. There is nothing to build.
+The site is plain HTML, CSS and JavaScript. It uses [Leaflet](https://leafletjs.com/) for the map and OpenStreetMap for the background tiles, both loaded from the internet. There is nothing to build. The interface also uses a responsive layout and an English/Filipino translation dictionary.
 
 ## Run it locally
 
@@ -128,7 +131,7 @@ The Projects view loads supplied records from `data/Official-GeoPortal.geojson`.
 |------------------------------|---------------------------------|
 | Data notice                  | [`DATA_NOTICE.md`](./DATA_NOTICE.md) |
 | Intended agency / provider   | Philippine Reclamation Authority (intended source; not verified) |
-| Dataset name and version | `TestingGeoPortal` / supplied GeoJSON |
+| Dataset name and version | `Baybay-GeoPortal` / supplied GeoJSON |
 | Date obtained / last update | Not supplied in the repository |
 | Data licence / terms of use  | Not supplied or verified; no reuse permission asserted |
 | Official pages referenced   | PRA project pages for the 360-ha Pasay project and 265-ha Pasay Harbor City project |

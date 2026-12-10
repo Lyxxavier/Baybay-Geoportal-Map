@@ -69,6 +69,11 @@
         </div>
         <p class="result-summary" id="result-summary" aria-live="polite"></p>
         <ul class="project-list" id="project-list"></ul>
+        <nav class="project-pagination" id="project-pagination" aria-label="Project pagination">
+          <button type="button" id="project-prev" data-i18n="pagination.previous">Previous</button>
+          <span id="project-page" aria-live="polite"></span>
+          <button type="button" id="project-next" data-i18n="pagination.next">Next</button>
+        </nav>
         <p class="empty" id="empty" hidden data-i18n="projects.empty">No projects match your search and stage filters. Clear the search or reset the filters to see projects.</p>
       </aside>
 
@@ -265,6 +270,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="map.js?v=20261210u"></script>
+  <script src="map.js?v=20261210v"></script>
 </body>
 </html>

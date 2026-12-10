@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var PAGE_SIZE = 5;
+  var currentPage = 0;
   var CENTER = [14.56, 120.95]; // Manila Bay
   var COLORS = { Planned: "#4d78a8", Ongoing: "#d38a00", Completed: "#2e7d5b" };
 
@@ -73,6 +75,8 @@
       "advocacy.sourcesText": "Nagbibigay ang mga link na ito ng ulat at pananaw sa adbokasiya. Ang mga legal na isyu at alternatibong panukalang rehabilitasyon sa itaas ay mga paksa para sa karagdagang pananaliksik.",
       "advocacy.callout": "Sukatin ang bawat desisyon sa kung paano nito pinaglilingkuran ang mga tao at pinapanatili ang tubig na kanilang pinagmumulan ng kabuhayan.",
       "filters.reset": "I-reset",
+      "pagination.previous": "Nakaraan",
+      "pagination.next": "Susunod",
       "projects.empty": "Walang proyekto na tumutugma sa paghahanap at mga filter. Alisin ang paghahanap o i-reset ang mga filter.",
       "advocacy.eyebrow": "Adbokasiya ng mga mangingisda",
       "advocacy.title": "Tumayo kasama ang mga pamayanang nasa baybayin",
@@ -241,7 +245,11 @@
 
   function render() {
     var matches = visible();
-    var listed = matches;
+    var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+    if (currentPage >= totalPages) currentPage = totalPages - 1;
+    if (currentPage < 0) currentPage = 0;
+    var start = currentPage * PAGE_SIZE;
+    var listed = matches.slice(start, start + PAGE_SIZE);
     layerGroup.clearLayers();
     listEl.innerHTML = "";
 
@@ -287,9 +295,20 @@
     });
 
     emptyEl.hidden = matches.length > 0;
-    resultSummaryEl.textContent = (currentLanguage === "fil" ? "Ipinapakita ang " : "Showing ") + listed.length +
+    var rangeStart = matches.length ? start + 1 : 0;
+    var rangeEnd = Math.min(start + listed.length, matches.length);
+    resultSummaryEl.textContent = (currentLanguage === "fil" ? "Ipinapakita ang " : "Showing ") + rangeStart + "-" + rangeEnd +
       (currentLanguage === "fil" ? " ng " : " of ") + matches.length +
       (currentLanguage === "fil" ? " tumutugmang proyekto." : " matching projects.");
+
+    var prevButton = document.getElementById("project-prev");
+    var nextButton = document.getElementById("project-next");
+    var pageLabel = document.getElementById("project-page");
+    var pagination = document.getElementById("project-pagination");
+    pagination.hidden = matches.length <= PAGE_SIZE;
+    prevButton.disabled = currentPage === 0;
+    nextButton.disabled = currentPage >= totalPages - 1;
+    pageLabel.textContent = (currentLanguage === "fil" ? "Pahina " : "Page ") + (currentPage + 1) + " / " + totalPages;
     updateStats(matches);
     renderFindings();
   }
@@ -407,11 +426,15 @@
   document.querySelectorAll(".filters input").forEach(function (input) {
     input.addEventListener("change", function () {
       activeStatuses[input.value] = input.checked;
+      currentPage = 0;
       render();
     });
   });
 
-  searchEl.addEventListener("input", render);
+  searchEl.addEventListener("input", function () {
+    currentPage = 0;
+    render();
+  });
 
   document.getElementById("reset-filters").addEventListener("click", function () {
     searchEl.value = "";
@@ -419,8 +442,24 @@
       input.checked = true;
       activeStatuses[input.value] = true;
     });
+    currentPage = 0;
     render();
     searchEl.focus();
+  });
+
+  document.getElementById("project-prev").addEventListener("click", function () {
+    if (currentPage > 0) {
+      currentPage--;
+      render();
+    }
+  });
+
+  document.getElementById("project-next").addEventListener("click", function () {
+    var totalPages = Math.max(1, Math.ceil(visible().length / PAGE_SIZE));
+    if (currentPage < totalPages - 1) {
+      currentPage++;
+      render();
+    }
   });
 
   function activateTab(button) {
