@@ -508,7 +508,7 @@ main { flex: 1 0 auto; }
   position: relative;
   min-height: 360px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, .55fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
@@ -553,28 +553,11 @@ main { flex: 1 0 auto; }
   font-weight: 800;
   text-decoration: none;
 }
-.project-hero-mark {
-  position: relative;
-  height: 220px;
-  opacity: .9;
-}
-.project-hero-mark span {
-  position: absolute;
-  left: 5%;
-  width: 92%;
-  height: 74px;
-  border-top: 2px solid #315f8a;
-  border-radius: 50%;
-  transform: rotate(-7deg);
-}
-.project-hero-mark span:nth-child(1) { top: 22%; }
-.project-hero-mark span:nth-child(2) { top: 42%; width: 78%; left: 14%; transform: rotate(8deg); }
-.project-hero-mark span:nth-child(3) { top: 62%; width: 62%; left: 28%; transform: rotate(-2deg); }
-
 .portal-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-  min-height: 620px;
+  grid-template-columns: minmax(320px, 360px) minmax(0, 1fr);
+  height: clamp(720px, 78vh, 860px);
+  min-height: 720px;
   background: #f6f2e8;
 }
 .panel {
@@ -583,7 +566,7 @@ main { flex: 1 0 auto; }
   padding: 2.25rem 1.5rem 1.25rem;
 }
 .panel h1 { display: none; }
-.map-wrap { min-height: 620px; border: 12px solid #f6f2e8; }
+.map-wrap { min-height: 720px; border: 8px solid #f6f2e8; }
 #map { background: #dce8eb; }
 .stats div { background: var(--sea); }
 .search-field input { border-radius: 6px; }
@@ -815,8 +798,7 @@ main { flex: 1 0 auto; }
     url("images/advocacy/3.jpg") center / cover no-repeat;
 }
 .project-hero h1 { font-size: clamp(2.25rem, 12vw, 4rem); }
-.project-hero-mark { display: none; }
-.portal-layout { display: flex; flex-direction: column-reverse; min-height: 0; }
+.portal-layout { display: flex; flex-direction: column-reverse; height: auto; min-height: 0; }
 .map-wrap { order: 0; height: 55vh; min-height: 280px; border-width: 8px; }
   .panel { border-right: 0; padding: 1.5rem 1.25rem 1.25rem; }
 .project-list { max-height: none; }
