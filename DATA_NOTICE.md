@@ -11,8 +11,9 @@ The repository does not contain a verified official PRA boundary layer or a comp
 | Inventory file | `data/Official-GeoPortal.geojson` |
 | Geometry file | `data/SHAPEFILESON.geojson` |
 | Collection name | `Baybay-GeoPortal` |
-| Feature count | 26 source records |
-| Geometry | 26 shapefile-derived polygons matched by fid |
+| Scoped source records | 25 records excluding Batangas |
+| Unique projects | 12 grouped projects |
+| Geometry | 12 combined shapefile-derived project boundaries matched by fid |
 | Agency / provider | To be verified and documented before public reuse |
 | Dataset licence / terms | Not supplied or verified |
 

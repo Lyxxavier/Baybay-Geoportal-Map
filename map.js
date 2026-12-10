@@ -88,7 +88,7 @@
       "advocacy.galleryTitle": "Mga tinig ng komunidad sa aksyon",
       "advocacy.sourcesTitle": "Mga sanggunian at karagdagang panoorin",
       "about.mapTitle": "Ipinapakita ng mapa",
-      "about.mapText": "Ang opisyal na metadata ng proyekto ay konektado sa mga polygon mula sa shapefile gamit ang fid. Ipinapakita ng mapa ang 26 na hangganan at maaari itong mag-zoom sa bawat proyekto.",
+      "about.mapText": "Ang mga tala ng reklamasyon ay pinagsama ayon sa proyekto at konektado sa mga polygon mula sa shapefile gamit ang fid. Hindi kasama ang Batangas; ang mga duplicate island record ay pinagsama sa isang proyekto.",
       "about.dataTitle": "Tungkol sa datos",
       "about.dataText": "Ang impormasyong ito ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA). Ito ay isang interface ng imbentaryo at hindi dapat ituring na kumpletong beripikadong imbentaryo ng Manila Bay hangga’t hindi nakumpirma ang saklaw at geometry.",
       "footer.prefix": "Baybay Geoportal. Ang mga record ng proyekto ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA).",
@@ -121,7 +121,7 @@
       "findings.statusTitle": "Mga record ayon sa kalagayan",
       "findings.locationTitle": "Mga LGU na nakatala",
       "findings.limitTitle": "Limitasyon ng datos",
-      "findings.limitText": "Ang 26 proyektong tala ay konektado sa shapefile-derived polygons gamit ang fid. Ang mga iniulat na lawak ay tala ng imbentaryo at hindi kapalit ng independiyenteng survey o beripikadong hangganan.",
+      "findings.limitText": "Ang 25 source record maliban sa Batangas ay pinagsama sa 12 natatanging proyekto at konektado sa shapefile-derived polygons gamit ang fid. Ang mga iniulat na lawak ay tala ng imbentaryo at hindi kapalit ng independiyenteng survey o beripikadong hangganan.",
       "findings.hectares": "ha",
       "findings.none": "Wala",
       "findings.coastal.eyebrow": "Katangian at kalagayan",
@@ -364,14 +364,37 @@
   }
 
   function load(data, shapeData) {
-    sourceFeatureCount = (data.features || []).length;
     var shapeByFid = {};
     (shapeData.features || []).forEach(function (shapeFeature) {
       var shapeProperties = shapeFeature.properties || {};
       if (shapeProperties.fid != null) shapeByFid[String(shapeProperties.fid)] = shapeFeature;
     });
 
-    features = (data.features || []).map(function (f) {
+    function isWithinScope(f) {
+      var p = f.properties || {};
+      var text = [p.name, p.description, p.lgu, p.proponents, p.purpose, p.layer].join(" ").toLowerCase();
+      return text.indexOf("batangas") === -1;
+    }
+
+    var scopedFeatures = (data.features || []).filter(isWithinScope);
+    sourceFeatureCount = scopedFeatures.length;
+    var projectGroups = {};
+
+    scopedFeatures.forEach(function (f) {
+      var p = f.properties || {};
+      var identity = (p.name || p.description || p.layer || "fid-" + p.fid)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      if (!projectGroups[identity]) {
+        projectGroups[identity] = f;
+        f._shapeFids = [];
+      }
+      if (p.fid != null) projectGroups[identity]._shapeFids.push(p.fid);
+    });
+
+    features = Object.keys(projectGroups).map(function (identity) {
+      var f = projectGroups[identity];
       var p = f.properties || {};
       var rawStatus = String(p.status || "").toLowerCase();
       var status = "Planned";
@@ -399,11 +422,25 @@
       p.status_date = p.status_date || "";
       p.year = yearMatch ? Number(yearMatch[0]) : null;
 
-      var shapeFeature = shapeByFid[String(p.fid || p.id || "")];
-      if (shapeFeature && shapeFeature.geometry) {
-        f.geometry = shapeFeature.geometry;
-        p.shape_name = shapeFeature.properties.Name || p.name;
-        p.shape_layer = shapeFeature.properties.layer || "";
+      var polygons = [];
+      var shapeNames = [];
+      var shapeLayers = [];
+      f._shapeFids.forEach(function (fid) {
+        var shapeFeature = shapeByFid[String(fid)];
+        if (!shapeFeature || !shapeFeature.geometry) return;
+        var geometry = shapeFeature.geometry;
+        if (geometry.type === "Polygon") polygons.push(geometry.coordinates);
+        if (geometry.type === "MultiPolygon") geometry.coordinates.forEach(function (polygon) { polygons.push(polygon); });
+        if (shapeFeature.properties.Name) shapeNames.push(shapeFeature.properties.Name);
+        if (shapeFeature.properties.layer) shapeLayers.push(shapeFeature.properties.layer);
+      });
+
+      if (polygons.length) {
+        f.geometry = { type: "MultiPolygon", coordinates: polygons };
+        p.shape_name = shapeNames.join(" / ") || p.name;
+        p.shape_layer = shapeLayers.join(" / ") || "";
+      } else {
+        f.geometry = null;
       }
       return f;
     });
@@ -520,11 +557,11 @@
   applyTranslations();
 
   Promise.all([
-    fetch("data/Official-GeoPortal.geojson?v=20261210y").then(function (response) {
+    fetch("data/Official-GeoPortal.geojson?v=20261210ag").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     }),
-    fetch("data/SHAPEFILESON.geojson?v=20261210y").then(function (response) {
+    fetch("data/SHAPEFILESON.geojson?v=20261210ag").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })

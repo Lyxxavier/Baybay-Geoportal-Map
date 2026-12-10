@@ -2,7 +2,7 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects and Findings views load inventory metadata from `data/Official-GeoPortal.geojson` and 26 shapefile-derived boundaries from `data/SHAPEFILESON.geojson`. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
+> **Status:** The Projects and Findings views load Metro Manila inventory metadata from `data/Official-GeoPortal.geojson` and unique shapefile-derived boundaries from `data/SHAPEFILESON.geojson`. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
 
 ## Project purpose
 
@@ -13,7 +13,7 @@ The portal is designed for three audiences: affected coastal communities, studen
 ## Key features
 
 - Three-tab interface: Projects, Findings, and Advocacy.
-- Interactive Leaflet map with 26 project boundary features.
+- Interactive Leaflet map with 12 unique project boundary features after grouping duplicate records.
 - Project pagination with five records per page and Previous/Next controls.
 - Search and Planned/Ongoing/Completed status filters.
 - Dynamic project, reported-area, and mapped-boundary statistics.
@@ -86,7 +86,7 @@ The application loads two read-only GeoJSON files:
 - `data/Official-GeoPortal.geojson` supplies project metadata such as names, LGUs, proponents, purposes, statuses, dates, and reported areas.
 - `data/SHAPEFILESON.geojson` supplies polygon and multipolygon boundaries.
 
-The loader matches a shape feature to an inventory record by its `fid` value and attaches the geometry to the corresponding project. It also keeps all 26 source records, paginates five at a time, and does not remove records with missing names or duplicate IDs.
+The loader matches a shape feature to an inventory record by its `fid` value and attaches the geometry to the corresponding project. It excludes Batangas records, keeps the remaining 25 source records, groups them into 12 unique projects, combines island polygons, and paginates five projects at a time.
 
 A database is unnecessary for this static read-only inventory unless the data requires multi-user editing, frequent updates, access control, or change history.
 
@@ -159,8 +159,9 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 The final implementation has been checked for:
 
-- 26 official source features and 26 matching shapefile-derived boundaries.
-- Five-project pagination across six pages.
+- 25 scoped source records grouped into 12 unique projects.
+- 12 combined project boundary features; only Batangas excluded.
+- Five-project pagination across two pages.
 - Planned, Ongoing, and Completed filtering.
 - English and Filipino translation behavior.
 - Desktop and 390px mobile layouts.
@@ -188,7 +189,7 @@ The website's original source code is licensed under the [MIT License](./LICENSE
 
 ## Limitations
 
-- The 26 official inventory records are linked to shapefile-derived polygons by fid. Geometry and source coverage still need independent verification.
+- The 25 scoped inventory records are grouped into 12 unique projects and linked to shapefile-derived polygons by fid. Geometry and source coverage still need independent verification.
 - The map reflects the supplied data, not live conditions.
 - Status values are simplified to three categories.
 
