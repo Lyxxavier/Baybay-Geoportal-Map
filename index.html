@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261210x">
+  <link rel="stylesheet" href="style.css?v=20261210z">
 </head>
 <body>
   <a class="skip" href="#map" data-i18n="skip">Skip to map</a>
@@ -121,7 +121,7 @@
 
         <aside class="findings-limitations">
           <h3 data-i18n="findings.limitTitle">Data limitation</h3>
-          <p data-i18n="findings.limitText">The source contains no mapped polygon geometry. Reported areas are inventory figures and are not verified reclaimed-area measurements or surveyed boundaries.</p>
+          <p data-i18n="findings.limitText">The inventory is linked to 26 shapefile-derived polygons by fid. Reported areas are inventory figures and should not replace independently surveyed or verified reclaimed boundaries.</p>
         </aside>
 
         <section class="bay-findings" aria-labelledby="coastal-findings-title">
@@ -253,7 +253,7 @@
     <section class="about tab-panel active" id="about" data-tab="projects">
       <div>
         <h2 data-i18n="about.mapTitle">What the map shows</h2>
-<p data-i18n="about.mapText">The official GeoJSON record set is loaded, but project boundaries are not currently available. Records without geometry are listed but are not drawn on the map.</p>
+<p data-i18n="about.mapText">Official project inventory metadata is linked to shapefile-derived polygons by fid. The map displays 26 mapped boundaries and can fit or zoom to project areas.</p>
       </div>
       <div>
         <h2 data-i18n="about.dataTitle">About the data</h2>
@@ -267,6 +267,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="map.js?v=20261210x"></script>
+  <script src="map.js?v=20261210z"></script>
 </body>
 </html>

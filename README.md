@@ -2,7 +2,7 @@
 
 An interactive web map showing coastal reclamation projects around Manila Bay. Anyone can open it in a browser to see where projects are, what stage they are at, and how large they are. No login or install is needed.
 
-> **Status:** The Projects and Findings views load `data/Official-GeoPortal.geojson` directly. The supplied 26 source records normalize to project statuses and reported areas, but contain no feature boundaries, so records are listed but are not drawn on the map.
+> **Status:** The Projects and Findings views load inventory metadata from `data/Official-GeoPortal.geojson` and 26 shapefile-derived boundaries from `data/SHAPEFILESON.geojson`. Records are matched by `fid`, normalized to project statuses and reported areas, and drawn on the map.
 
 ## What you can do on the map
 
@@ -30,7 +30,8 @@ Baybay-Geoportal-Map/
 ├── images/
 │   └── advocacy/       Advocacy photographs
 ├── data/
-│   └── Official-GeoPortal.geojson  Official source data
+│   ├── Official-GeoPortal.geojson  Official project inventory metadata
+│   └── SHAPEFILESON.geojson        Shapefile-derived project boundaries
 └── README.md           This file
 ```
 
@@ -125,7 +126,7 @@ For each project, include a `Polygon` or `MultiPolygon` only when the boundary i
 
 ## Data source and licensing
 
-The Projects view loads supplied records from `data/Official-GeoPortal.geojson`. It does not add sample projects or inferred boundaries. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for source and geometry status.
+The Projects view loads supplied metadata from `data/Official-GeoPortal.geojson` and mapped boundaries from `data/SHAPEFILESON.geojson`. It matches records by fid and does not infer unverified boundaries. See [`DATA_NOTICE.md`](./DATA_NOTICE.md) for source and geometry status.
 
 | Item                         | Details                         |
 |------------------------------|---------------------------------|
@@ -142,7 +143,7 @@ The website's original source code is licensed under the [MIT License](./LICENSE
 
 ## Limitations
 
-- The source file has no verified geometry and the map does not draw boundaries.
+- The 26 official inventory records are linked to shapefile-derived polygons by fid. Geometry and source coverage still need independent verification.
 - The map reflects the supplied data, not live conditions.
 - Status values are simplified to three categories.
 

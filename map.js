@@ -88,7 +88,7 @@
       "advocacy.galleryTitle": "Mga tinig ng komunidad sa aksyon",
       "advocacy.sourcesTitle": "Mga sanggunian at karagdagang panoorin",
       "about.mapTitle": "Ipinapakita ng mapa",
-      "about.mapText": "Nilo-load ang opisyal na GeoJSON record set, ngunit wala pang magagamit na hangganan ng proyekto. Ang mga record na walang geometry ay nakalista ngunit hindi inilalagay sa mapa.",
+      "about.mapText": "Ang opisyal na metadata ng proyekto ay konektado sa mga polygon mula sa shapefile gamit ang fid. Ipinapakita ng mapa ang 26 na hangganan at maaari itong mag-zoom sa bawat proyekto.",
       "about.dataTitle": "Tungkol sa datos",
       "about.dataText": "Ang impormasyong ito ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA). Ito ay isang interface ng imbentaryo at hindi dapat ituring na kumpletong beripikadong imbentaryo ng Manila Bay hangga’t hindi nakumpirma ang saklaw at geometry.",
       "footer.prefix": "Baybay Geoportal. Ang mga record ng proyekto ay mula sa opisyal na datos ng Philippine Reclamation Authority (PRA).",
@@ -121,7 +121,7 @@
       "findings.statusTitle": "Mga record ayon sa kalagayan",
       "findings.locationTitle": "Mga LGU na nakatala",
       "findings.limitTitle": "Limitasyon ng datos",
-      "findings.limitText": "Walang polygon geometry ang source. Ang mga iniulat na lawak ay tala ng imbentaryo at hindi beripikadong sukat ng reklamado o nakasurvey na hangganan.",
+      "findings.limitText": "Ang 26 proyektong tala ay konektado sa shapefile-derived polygons gamit ang fid. Ang mga iniulat na lawak ay tala ng imbentaryo at hindi kapalit ng independiyenteng survey o beripikadong hangganan.",
       "findings.hectares": "ha",
       "findings.none": "Wala",
       "findings.coastal.eyebrow": "Katangian at kalagayan",
@@ -363,8 +363,14 @@
     document.getElementById("stat-done").textContent = mapped;
   }
 
-  function load(data) {
+  function load(data, shapeData) {
     sourceFeatureCount = (data.features || []).length;
+    var shapeByFid = {};
+    (shapeData.features || []).forEach(function (shapeFeature) {
+      var shapeProperties = shapeFeature.properties || {};
+      if (shapeProperties.fid != null) shapeByFid[String(shapeProperties.fid)] = shapeFeature;
+    });
+
     features = (data.features || []).map(function (f) {
       var p = f.properties || {};
       var rawStatus = String(p.status || "").toLowerCase();
@@ -392,6 +398,13 @@
       p.description = p.description || "";
       p.status_date = p.status_date || "";
       p.year = yearMatch ? Number(yearMatch[0]) : null;
+
+      var shapeFeature = shapeByFid[String(p.fid || p.id || "")];
+      if (shapeFeature && shapeFeature.geometry) {
+        f.geometry = shapeFeature.geometry;
+        p.shape_name = shapeFeature.properties.Name || p.name;
+        p.shape_layer = shapeFeature.properties.layer || "";
+      }
       return f;
     });
     features.forEach(function (f, i) {
@@ -506,12 +519,17 @@
 
   applyTranslations();
 
-  fetch("data/Official-GeoPortal.geojson?v=20261210q")
-    .then(function (response) {
+  Promise.all([
+    fetch("data/Official-GeoPortal.geojson?v=20261210y").then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }),
+    fetch("data/SHAPEFILESON.geojson?v=20261210y").then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })
-    .then(function (data) { load(data); })
+  ])
+    .then(function (datasets) { load(datasets[0], datasets[1]); })
     .catch(function () {
       listEl.innerHTML = '<li class="project-record"><h2 class="name">Project data unavailable</h2></li>';
     });
